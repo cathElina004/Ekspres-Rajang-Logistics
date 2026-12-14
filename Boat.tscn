@@ -1,11 +1,9 @@
 [gd_scene format=3 uid="uid://b40kge6sapk04"]
 
 [ext_resource type="Texture2D" uid="uid://chdodhtnwgtiw" path="res://boat_healthy.png" id="1_mqihx"]
-[ext_resource type="Script" uid="uid://c35vtal57v2at" path="res://boat.gd" id="1_yq70o"]
 
 [node name="Boat" type="Node2D" unique_id=1114407151]
 scale = Vector2(2, 2)
-script = ExtResource("1_yq70o")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=35399891]
 texture = ExtResource("1_mqihx")
@@ -56,10 +54,10 @@ text = "BOAT CONDITION: GOOD"
 [node name="GameOverBackground" type="ColorRect" parent="CanvasLayer/Control" unique_id=37906089]
 z_index = 10
 layout_mode = 0
-offset_left = 150.0
-offset_top = 220.0
-offset_right = 1000.0
-offset_bottom = 340.0
+offset_left = -117.0
+offset_top = 258.0
+offset_right = 733.0
+offset_bottom = 378.0
 color = Color(0, 0, 0, 0.627451)
 
 [node name="GameOverLabel" type="Label" parent="CanvasLayer/Control" unique_id=248872162]
