@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://balh16361pcl1"]
+
+[ext_resource type="Texture2D" uid="uid://dbu3duj7wo4b1" path="res://BOAT_CROP/framee_1 (1).png" id="1_mditm"]
+[ext_resource type="Texture2D" uid="uid://4kx4mq1fgxg0" path="res://BOAT_CROP/framee_2 (1).png" id="2_ymkyd"]
+[ext_resource type="Texture2D" uid="uid://yb6jch4as8if" path="res://BOAT_CROP/framee_3 (1).png" id="3_kyt7v"]
+[ext_resource type="Texture2D" uid="uid://1588bgcjbrnq" path="res://BOAT_CROP/framee_4 (1).png" id="4_5po1g"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mditm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ymkyd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kyt7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5po1g")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}]
