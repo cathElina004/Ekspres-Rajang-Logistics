@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b40kge6sapk04"]
+
+[ext_resource type="Script" uid="uid://1wxntnda7m8k" path="res://scripts/boat/boat_controller.gd" id="1_viw7v"]
+[ext_resource type="Texture2D" uid="uid://dy57yvaqm4nxb" path="res://assets/boat/boat_frame_01.png" id="2_henu8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(20, 40)
+
+[node name="Boat" type="CharacterBody2D" unique_id=1057695980]
+script = ExtResource("1_viw7v")
+
+[node name="BoatSprite" type="Sprite2D" parent="." unique_id=986968971]
+scale = Vector2(2, 2)
+texture = ExtResource("2_henu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352203304]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=294780263]
+position_smoothing_enabled = true
