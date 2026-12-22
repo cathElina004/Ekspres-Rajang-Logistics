@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://de80c3rdol81b"]
+
+[ext_resource type="Script" uid="uid://cxhantc75eu2m" path="res://navigation_mission_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://ba7c2b30mum44" path="res://minimap_view.gd" id="2_map"]
+
+[sub_resource type="StyleBoxFlat" id="TopBarStyle"]
+bg_color = Color(0.17, 0.1, 0.28, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.84, 0.63, 1)
+
+[sub_resource type="StyleBoxFlat" id="CreamPanelStyle"]
+bg_color = Color(0.96, 0.84, 0.63, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.31, 0.2, 0.35, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="NavigationMissionHUD" type="CanvasLayer" unique_id=1948629211]
+script = ExtResource("1_hud")
+
+[node name="Overlay" type="Control" parent="." unique_id=1961960639]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="Panel" parent="Overlay" unique_id=456984549]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("TopBarStyle")
+
+[node name="TeamStatusReserved" type="Control" parent="Overlay/TopBar" unique_id=170689201]
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 294.0
+offset_bottom = 37.0
+tooltip_text = "Reserved for the other team members' player and fuel HUD."
+
+[node name="TasksButton" type="Button" parent="Overlay/TopBar" unique_id=1644632098]
+layout_mode = 0
+offset_left = 390.0
+offset_top = 6.0
+offset_right = 464.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 12
+text = "TASKS"
+
+[node name="ProgressLabel" type="Label" parent="Overlay/TopBar" unique_id=1471913237]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 7.0
+offset_right = 568.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "DELIVERIES 0/3"
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Overlay/TopBar" unique_id=897092232]
+layout_mode = 0
+offset_left = 582.0
+offset_top = 5.0
+offset_right = 629.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(1, 0.88, 0.47, 1)
+theme_override_font_sizes/font_size = 12
+text = "LEVEL 1"
+vertical_alignment = 1
+
+[node name="ObjectivePanel" type="Panel" parent="Overlay" unique_id=21201056]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 49.0
+offset_right = 294.0
+offset_bottom = 83.0
+theme_override_styles/panel = SubResource("CreamPanelStyle")
+
+[node name="ObjectiveLabel" type="Label" parent="Overlay/ObjectivePanel" unique_id=1899922880]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 278.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.16, 0.1, 0.18, 1)
+theme_override_font_sizes/font_size = 13
+text = "Deliver Medicine to Longhouse 1"
+vertical_alignment = 1
+
+[node name="MiniMapPanel" type="Panel" parent="Overlay" unique_id=1633563878]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 48.0
+offset_right = 635.0
+offset_bottom = 148.0
+theme_override_styles/panel = SubResource("TopBarStyle")
+
+[node name="RiverMapRect" type="Control" parent="Overlay/MiniMapPanel" unique_id=1583762080]
+texture_filter = 1
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 95.0
+script = ExtResource("2_map")
+
+[node name="ExpandBtn" type="Button" parent="Overlay/MiniMapPanel" unique_id=712376418]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 71.0
+offset_right = 92.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 10
+text = "FULL"
+
+[node name="MissionPanel" type="Panel" parent="Overlay" unique_id=1762306670]
+visible = false
+layout_mode = 0
+offset_left = 300.0
+offset_top = 46.0
+offset_right = 520.0
+offset_bottom = 151.0
+theme_override_styles/panel = SubResource("CreamPanelStyle")
+
+[node name="MissionList" type="VBoxContainer" parent="Overlay/MissionPanel" unique_id=980484730]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 212.0
+offset_bottom = 98.0
+theme_override_constants/separation = 2
+
+[node name="Longhouse1Task" type="CheckBox" parent="Overlay/MissionPanel/MissionList" unique_id=1408728158]
+custom_minimum_size = Vector2(200, 27)
+layout_mode = 2
+theme_override_colors/font_disabled_color = Color(0.16, 0.1, 0.18, 1)
+theme_override_font_sizes/font_size = 12
+disabled = true
+text = "Longhouse 1 — Medicine"
+
+[node name="Longhouse2Task" type="CheckBox" parent="Overlay/MissionPanel/MissionList" unique_id=1537570300]
+custom_minimum_size = Vector2(200, 27)
+layout_mode = 2
+theme_override_colors/font_disabled_color = Color(0.16, 0.1, 0.18, 1)
+theme_override_font_sizes/font_size = 12
+disabled = true
+text = "Longhouse 2 — Food"
+
+[node name="Longhouse3Task" type="CheckBox" parent="Overlay/MissionPanel/MissionList" unique_id=1367866236]
+custom_minimum_size = Vector2(200, 27)
+layout_mode = 2
+theme_override_colors/font_disabled_color = Color(0.16, 0.1, 0.18, 1)
+theme_override_font_sizes/font_size = 12
+disabled = true
+text = "Longhouse 3 — Supplies"
+
+[node name="RouteMapModal" type="Control" parent="Overlay" unique_id=207937506]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="Overlay/RouteMapModal" unique_id=1618847624]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.72)
+
+[node name="MapFrame" type="Panel" parent="Overlay/RouteMapModal" unique_id=2001725993]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 44.0
+offset_right = 604.0
+offset_bottom = 316.0
+theme_override_styles/panel = SubResource("TopBarStyle")
+
+[node name="BigMapRect" type="Control" parent="Overlay/RouteMapModal/MapFrame" unique_id=902602734]
+texture_filter = 1
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 559.0
+offset_bottom = 263.0
+script = ExtResource("2_map")
+large_map = true
+
+[node name="CloseRouteBtn" type="Button" parent="Overlay/RouteMapModal/MapFrame" unique_id=1760423871]
+layout_mode = 0
+offset_left = 522.0
+offset_top = 10.0
+offset_right = 554.0
+offset_bottom = 40.0
+text = "X"
+
+[connection signal="pressed" from="Overlay/TopBar/TasksButton" to="." method="_on_tasks_button_pressed"]
+[connection signal="pressed" from="Overlay/MiniMapPanel/ExpandBtn" to="." method="_on_expand_map_pressed"]
+[connection signal="pressed" from="Overlay/RouteMapModal/MapFrame/CloseRouteBtn" to="." method="_on_close_map_pressed"]
