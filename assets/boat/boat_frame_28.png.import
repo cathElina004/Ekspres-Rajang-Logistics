@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs1n7ol648hkn"
-path="res://.godot/imported/boat_frame_28.png-ded4e88893bc9c31e06a27e8bc043f33.ctex"
+path="res://.godot/imported/boat_frame_28.png-fa45c03b43c5f44cb8632fb7601814de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/boat/boat/boat_frame_28.png"
-dest_files=["res://.godot/imported/boat_frame_28.png-ded4e88893bc9c31e06a27e8bc043f33.ctex"]
+source_file="res://assets/boat/boat_frame_28.png"
+dest_files=["res://.godot/imported/boat_frame_28.png-fa45c03b43c5f44cb8632fb7601814de.ctex"]
 
 [params]
 

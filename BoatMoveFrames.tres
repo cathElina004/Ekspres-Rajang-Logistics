@@ -1,9 +1,9 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://balh16361pcl1"]
 
-[ext_resource type="Texture2D" uid="uid://dbu3duj7wo4b1" path="res://BOAT_CROP/framee_1 (1).png" id="1_mditm"]
-[ext_resource type="Texture2D" uid="uid://4kx4mq1fgxg0" path="res://BOAT_CROP/framee_2 (1).png" id="2_ymkyd"]
-[ext_resource type="Texture2D" uid="uid://yb6jch4as8if" path="res://BOAT_CROP/framee_3 (1).png" id="3_kyt7v"]
-[ext_resource type="Texture2D" uid="uid://1588bgcjbrnq" path="res://BOAT_CROP/framee_4 (1).png" id="4_5po1g"]
+[ext_resource type="Texture2D" uid="uid://dsbgpx6qvn3b5" path="res://BOAT_CROP/framee_1.png" id="1_mditm"]
+[ext_resource type="Texture2D" uid="uid://cq87nrih02vgf" path="res://BOAT_CROP/framee_2.png" id="2_ymkyd"]
+[ext_resource type="Texture2D" uid="uid://nwpt2vxo22pw" path="res://BOAT_CROP/framee_3.png" id="3_kyt7v"]
+[ext_resource type="Texture2D" uid="uid://f1m4pgcn6b7x" path="res://BOAT_CROP/framee_4.png" id="4_5po1g"]
 
 [resource]
 animations = [{

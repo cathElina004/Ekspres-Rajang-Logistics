@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bc5mrqxbmemqg"]
 
-[ext_resource type="Texture2D" uid="uid://csnwgbl4uygrc" path="res://assets/New free backgrounds part2/background 1/orig_big.png" id="1_sa43d"]
 [ext_resource type="SpriteFrames" uid="uid://balh16361pcl1" path="res://BoatMoveFrames.tres" id="2_0shix"]
 
 [node name="Control" type="Control" unique_id=436806725]
@@ -15,7 +14,6 @@ offset_left = 2.0
 offset_top = -2.0
 offset_right = 642.0
 offset_bottom = 358.0
-texture = ExtResource("1_sa43d")
 expand_mode = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=975836361]
