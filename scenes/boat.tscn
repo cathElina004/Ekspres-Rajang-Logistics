@@ -9,12 +9,12 @@ size = Vector2(20, 40)
 [node name="Boat" type="CharacterBody2D" unique_id=1057695980]
 script = ExtResource("1_viw7v")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352203304]
+shape = SubResource("RectangleShape2D_xrivr")
+
 [node name="BoatSprite" type="Sprite2D" parent="." unique_id=986968971]
 scale = Vector2(2, 2)
 texture = ExtResource("2_henu8")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352203304]
-shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=294780263]
 position_smoothing_enabled = true

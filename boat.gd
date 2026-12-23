@@ -7,6 +7,10 @@ extends Node2D
 var max_health: int = 100
 var health: int = 100
 
+# THREE COLLISION HEARTS (separate from boat condition health)
+var max_hearts: int = 3
+var hearts: int = 3
+
 # CRITICAL TIMER
 var critical_time: float = 30.0
 var time_left: float = 30.0
@@ -25,6 +29,7 @@ func _ready():
 	$CanvasLayer/Control/TimerLabel.visible = false
 	$CanvasLayer/Control/GameOverLabel.visible = false
 	$CanvasLayer/Control/GameOverBackground.visible = false
+	update_hearts_display()
 	update_boat_condition()
 
 func _process(delta):
@@ -92,13 +97,38 @@ func _input(event):
 			# TEST DAMAGE - H
 			if event.keycode == KEY_H:
 				print("H DETECTED!")
-				take_damage(25)
+			take_obstacle_hit()
 
 			# TEST REPAIR - R
 			if event.keycode == KEY_R:
 				repair_boat(25)
 
 # DAMAGE SYSTEM
+# Call this function from an obstacle collision signal.
+func take_obstacle_hit() -> void:
+	if game_over:
+		return
+
+	hearts = maxi(hearts - 1, 0)
+	update_hearts_display()
+	take_damage(25)
+
+	if hearts == 0 and not game_over:
+		game_over = true
+		critical_timer_active = false
+		$CanvasLayer/Control/TimerLabel.visible = false
+		$CanvasLayer/Control/GameOverLabel.text = "GAME OVER - NO HEARTS LEFT"
+		$CanvasLayer/Control/GameOverLabel.visible = true
+		$CanvasLayer/Control/GameOverBackground.visible = true
+
+func update_hearts_display() -> void:
+	var hearts_text := ""
+	for i in range(max_hearts):
+		if i > 0:
+			hearts_text += " "
+		hearts_text += "♥" if i < hearts else "♡"
+	$CanvasLayer/Control/HeartsDisplay.text = hearts_text
+
 # UPDATE BOAT CONDITION HUD
 func update_boat_condition():
 	$SmokeEffect.visible = health <= 30 and health > 0
