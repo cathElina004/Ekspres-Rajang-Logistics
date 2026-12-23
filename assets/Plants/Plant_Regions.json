@@ -1,0 +1,282 @@
+{
+  "tile_size": [
+    32,
+    32
+  ],
+  "atlas_size": [
+    480,
+    384
+  ],
+  "atlas_slot": [
+    96,
+    96
+  ],
+  "seasons": [
+    "Normal",
+    "LowWater",
+    "HighWater",
+    "Stormy"
+  ],
+  "plants": [
+    {
+      "name": "Dipterocarp_Tree",
+      "size": [
+        96,
+        96
+      ],
+      "region": [
+        0,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "Rainforest_Tree",
+      "size": [
+        96,
+        96
+      ],
+      "region": [
+        96,
+        0,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "Coconut_Palm",
+      "size": [
+        64,
+        96
+      ],
+      "region": [
+        192,
+        0,
+        64,
+        96
+      ]
+    },
+    {
+      "name": "Nipa_Palm",
+      "size": [
+        96,
+        64
+      ],
+      "region": [
+        288,
+        0,
+        96,
+        64
+      ]
+    },
+    {
+      "name": "Banana_Plant",
+      "size": [
+        64,
+        64
+      ],
+      "region": [
+        384,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Rubber_Tree",
+      "size": [
+        64,
+        96
+      ],
+      "region": [
+        0,
+        96,
+        64,
+        96
+      ]
+    },
+    {
+      "name": "Broadleaf_Tree",
+      "size": [
+        96,
+        96
+      ],
+      "region": [
+        96,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "Bamboo",
+      "size": [
+        64,
+        96
+      ],
+      "region": [
+        192,
+        96,
+        64,
+        96
+      ]
+    },
+    {
+      "name": "Tree_Fern",
+      "size": [
+        96,
+        96
+      ],
+      "region": [
+        288,
+        96,
+        96,
+        96
+      ]
+    },
+    {
+      "name": "Sago_Palm",
+      "size": [
+        64,
+        64
+      ],
+      "region": [
+        384,
+        96,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Green_Shrub",
+      "size": [
+        64,
+        64
+      ],
+      "region": [
+        0,
+        192,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Hibiscus_Bush",
+      "size": [
+        64,
+        64
+      ],
+      "region": [
+        96,
+        192,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "White_Flower_Bush",
+      "size": [
+        64,
+        64
+      ],
+      "region": [
+        192,
+        192,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Fern_Clump",
+      "size": [
+        64,
+        64
+      ],
+      "region": [
+        288,
+        192,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Elephant_Ear",
+      "size": [
+        64,
+        64
+      ],
+      "region": [
+        384,
+        192,
+        64,
+        64
+      ]
+    },
+    {
+      "name": "Grass_Tuft",
+      "size": [
+        32,
+        32
+      ],
+      "region": [
+        0,
+        288,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "Yellow_Wildflowers",
+      "size": [
+        32,
+        32
+      ],
+      "region": [
+        96,
+        288,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "Red_Wildflowers",
+      "size": [
+        32,
+        32
+      ],
+      "region": [
+        192,
+        288,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "River_Reeds",
+      "size": [
+        32,
+        64
+      ],
+      "region": [
+        288,
+        288,
+        32,
+        64
+      ]
+    },
+    {
+      "name": "Water_Lily",
+      "size": [
+        32,
+        32
+      ],
+      "region": [
+        384,
+        288,
+        32,
+        32
+      ]
+    }
+  ]
+}

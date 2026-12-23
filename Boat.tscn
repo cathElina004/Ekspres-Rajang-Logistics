@@ -1,92 +1,131 @@
 [gd_scene format=3 uid="uid://b40kge6sapk04"]
 
-[ext_resource type="Texture2D" uid="uid://chdodhtnwgtiw" path="res://boat_healthy.png" id="1_mqihx"]
+[ext_resource type="Script" uid="uid://1wxntnda7m8k" path="res://scripts/boat/boat_controller.gd" id="1_viw7v"]
+[ext_resource type="Texture2D" uid="uid://dy57yvaqm4nxb" path="res://assets/boat/boat_frame_01.png" id="2_henu8"]
+[ext_resource type="Texture2D" uid="uid://b83cydujkcgil" path="res://assets/boat/DamageSmoke.png" id="3_henu8"]
+[ext_resource type="FontFile" uid="uid://dfyj2flldgdsf" path="res://assets/fonts/PressStart2P-Regular.ttf" id="4_anwow"]
+[ext_resource type="Texture2D" uid="uid://cgk613hapfxj0" path="res://assets/ui/HealthBar_Frame.png" id="5_jdgnk"]
+[ext_resource type="Texture2D" uid="uid://ck6gqg2farjkb" path="res://assets/ui/HealthBar_Progress.png" id="6_1ylil"]
+[ext_resource type="Texture2D" uid="uid://cq8yv3xhiv0f8" path="res://assets/ui/GameOverBackground.png" id="7_1ylil"]
 
-[node name="Boat" type="Node2D" unique_id=1114407151]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(20, 40)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xrivr"]
+particle_flag_disable_z = true
+direction = Vector3(0, 1, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 35.0
+gravity = Vector3(0, 98, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(0.02, 0.02, 0.02)
+scale_3d_max = Vector3(0.05, 0.05, 0.05)
+
+[node name="Boat" type="CharacterBody2D" unique_id=1057695980]
+script = ExtResource("1_viw7v")
+main_menu_scene_path = "uid://d1eyufn4yy40o"
+
+[node name="BoatSprite" type="Sprite2D" parent="." unique_id=986968971]
 scale = Vector2(2, 2)
+texture = ExtResource("2_henu8")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=35399891]
-texture = ExtResource("1_mqihx")
-region_enabled = true
-region_rect = Rect2(70.71423, 380.02203, 224.36316, 259.5573)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352203304]
+shape = SubResource("RectangleShape2D_xrivr")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=554197762]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=294780263]
+position_smoothing_enabled = true
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=355498823]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="DamageSmoke" type="GPUParticles2D" parent="." unique_id=851743516]
+position = Vector2(0, 25)
+amount = 12
+texture = ExtResource("3_henu8")
+process_material = SubResource("ParticleProcessMaterial_xrivr")
 
-[node name="HealthBar" type="ProgressBar" parent="CanvasLayer/Control" unique_id=1871683470]
-visible = false
-layout_mode = 0
-offset_left = 30.0
-offset_top = 30.0
-offset_right = 280.0
-offset_bottom = 57.0
-step = 1.0
-value = 100.0
+[node name="BoatHUD" type="CanvasLayer" parent="." unique_id=1702456846]
 
-[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=1837892343]
-visible = false
-layout_mode = 0
-offset_left = 30.0
-offset_top = 65.0
-offset_right = 250.0
-offset_bottom = 95.0
-text = "BOAT HEALTH: 100 / 100"
-
-[node name="HeartsDisplay" type="Label" parent="CanvasLayer/Control"]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 25.0
-offset_right = 145.0
-offset_bottom = 62.0
-theme_override_colors/font_color = Color(1, 0.28, 0.35, 1)
-theme_override_font_sizes/font_size = 28
-text = "♥ ♥ ♥"
-
-[node name="TimerLabel" type="Label" parent="CanvasLayer/Control" unique_id=1513823006]
-layout_mode = 0
-offset_left = 30.0
+[node name="CriticalTimerLabel" type="Label" parent="BoatHUD" unique_id=542358270]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
 offset_top = 100.0
-offset_right = 250.0
-offset_bottom = 130.0
+offset_right = -100.0
+offset_bottom = 123.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.27058825, 0.27058825, 1)
+theme_override_colors/font_shadow_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_colors/font_outline_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_anwow")
+theme_override_font_sizes/font_size = 10
 text = "CRITICAL: 30s"
-
-[node name="ConditionLabel" type="Label" parent="CanvasLayer/Control" unique_id=262462248]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 135.0
-offset_right = 330.0
-offset_bottom = 165.0
-text = "BOAT CONDITION: GOOD"
-
-[node name="GameOverBackground" type="ColorRect" parent="CanvasLayer/Control" unique_id=37906089]
-z_index = 10
-layout_mode = 0
-offset_left = -117.0
-offset_top = 258.0
-offset_right = 733.0
-offset_bottom = 378.0
-color = Color(0, 0, 0, 0.627451)
-
-[node name="GameOverLabel" type="Label" parent="CanvasLayer/Control" unique_id=248872162]
-visible = false
-z_index = 11
-layout_mode = 0
-offset_left = 150.0
-offset_top = 220.0
-offset_right = 1000.0
-offset_bottom = 340.0
-theme_override_font_sizes/font_size = 48
-text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SmokeEffect" type="Sprite2D" parent="." unique_id=1246871389]
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("1_mqihx")
-region_enabled = true
-region_rect = Rect2(901.9488, 498.6867, 102.6499, 127.5791)
+[node name="HealthBar" type="TextureProgressBar" parent="BoatHUD" unique_id=1157328198]
+custom_minimum_size = Vector2(220, 30)
+offset_right = 2172.0
+offset_bottom = 724.0
+scale = Vector2(0.1, 0.1)
+value = 100.0
+texture_under = ExtResource("5_jdgnk")
+texture_progress = ExtResource("6_1ylil")
+texture_progress_offset = Vector2(92, 275)
+
+[node name="GameOverPanel" type="Control" parent="BoatHUD" unique_id=1904688120]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverBackground" type="TextureRect" parent="BoatHUD/GameOverPanel" unique_id=764125058]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_1ylil")
+expand_mode = 1
+
+[node name="GameOverButtons" type="Control" parent="BoatHUD/GameOverPanel" unique_id=2138649719]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -62.0
+offset_top = -72.0
+offset_right = 158.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RestartButton" type="Button" parent="BoatHUD/GameOverPanel/GameOverButtons" unique_id=869789454]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 0
+offset_left = 259.0
+offset_top = 248.0
+offset_right = 519.0
+offset_bottom = 312.0
+theme_override_colors/font_pressed_color = Color(1, 0.54901963, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0.84313726, 0, 1)
+theme_override_fonts/font = ExtResource("4_anwow")
+theme_override_font_sizes/font_size = 16
+text = "RESTART"
+
+[node name="MainMenuButton" type="Button" parent="BoatHUD/GameOverPanel/GameOverButtons" unique_id=762709688]
+custom_minimum_size = Vector2(260, 64)
+layout_mode = 0
+offset_left = 261.0
+offset_top = 333.0
+offset_right = 521.0
+offset_bottom = 397.0
+theme_override_colors/font_pressed_color = Color(1, 0.54901963, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0.84313726, 0, 1)
+theme_override_fonts/font = ExtResource("4_anwow")
+theme_override_font_sizes/font_size = 16
+text = "MAIN MENU"
