@@ -4,9 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://dy57yvaqm4nxb" path="res://assets/boat/boat_frame_01.png" id="2_henu8"]
 [ext_resource type="Texture2D" uid="uid://b83cydujkcgil" path="res://assets/boat/DamageSmoke.png" id="3_henu8"]
 [ext_resource type="FontFile" uid="uid://dfyj2flldgdsf" path="res://assets/fonts/PressStart2P-Regular.ttf" id="4_anwow"]
+[ext_resource type="AudioStream" uid="uid://4aca85v6gvem" path="res://assets/audio/Boat Engine.mp3" id="4_sv3qi"]
+[ext_resource type="AudioStream" uid="uid://bv8g4kct2at1p" path="res://assets/audio/CriticalWarning.mp3" id="5_7ewa0"]
 [ext_resource type="Texture2D" uid="uid://cgk613hapfxj0" path="res://assets/ui/HealthBar_Frame.png" id="5_jdgnk"]
 [ext_resource type="Texture2D" uid="uid://ck6gqg2farjkb" path="res://assets/ui/HealthBar_Progress.png" id="6_1ylil"]
+[ext_resource type="AudioStream" uid="uid://chkkg3ehw2wy3" path="res://assets/audio/GameOverSound.mp3" id="6_c56w4"]
 [ext_resource type="Texture2D" uid="uid://cq8yv3xhiv0f8" path="res://assets/ui/GameOverBackground.png" id="7_1ylil"]
+[ext_resource type="Texture2D" uid="uid://d0q28u588vhpi" path="res://assets/boat/water_wake.png" id="7_c56w4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(20, 40)
@@ -21,9 +25,58 @@ use_scale_3d = true
 scale_3d_min = Vector3(0.02, 0.02, 0.02)
 scale_3d_max = Vector3(0.05, 0.05, 0.05)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gt3i"]
+atlas = ExtResource("7_c56w4")
+region = Rect2(0, 0, 256, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nova1"]
+atlas = ExtResource("7_c56w4")
+region = Rect2(256, 0, 256, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42cgd"]
+atlas = ExtResource("7_c56w4")
+region = Rect2(512, 0, 256, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fafw3"]
+atlas = ExtResource("7_c56w4")
+region = Rect2(768, 0, 256, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3m54o"]
+atlas = ExtResource("7_c56w4")
+region = Rect2(1024, 0, 256, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4pwt"]
+atlas = ExtResource("7_c56w4")
+region = Rect2(1280, 0, 256, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_13qdw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gt3i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nova1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42cgd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fafw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3m54o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4pwt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
 [node name="Boat" type="CharacterBody2D" unique_id=1057695980]
 script = ExtResource("1_viw7v")
-main_menu_scene_path = "uid://d1eyufn4yy40o"
 
 [node name="BoatSprite" type="Sprite2D" parent="." unique_id=986968971]
 scale = Vector2(2, 2)
@@ -36,10 +89,26 @@ shape = SubResource("RectangleShape2D_xrivr")
 position_smoothing_enabled = true
 
 [node name="DamageSmoke" type="GPUParticles2D" parent="." unique_id=851743516]
-position = Vector2(0, 25)
+position = Vector2(0, 24)
 amount = 12
 texture = ExtResource("3_henu8")
 process_material = SubResource("ParticleProcessMaterial_xrivr")
+
+[node name="BoatEngine" type="AudioStreamPlayer" parent="." unique_id=1322357051]
+stream = ExtResource("4_sv3qi")
+volume_db = -8.0
+
+[node name="CriticalWarning" type="AudioStreamPlayer" parent="." unique_id=1573389428]
+stream = ExtResource("5_7ewa0")
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=1824917166]
+stream = ExtResource("6_c56w4")
+
+[node name="WaterWake" type="AnimatedSprite2D" parent="." unique_id=1462344083]
+z_index = -1
+position = Vector2(-4, 0)
+scale = Vector2(0.22, 0.22)
+sprite_frames = SubResource("SpriteFrames_13qdw")
 
 [node name="BoatHUD" type="CanvasLayer" parent="." unique_id=1702456846]
 
@@ -64,8 +133,10 @@ vertical_alignment = 1
 
 [node name="HealthBar" type="TextureProgressBar" parent="BoatHUD" unique_id=1157328198]
 custom_minimum_size = Vector2(220, 30)
-offset_right = 2172.0
-offset_bottom = 724.0
+offset_left = 19.999998
+offset_top = 8.999999
+offset_right = 2192.0
+offset_bottom = 733.0
 scale = Vector2(0.1, 0.1)
 value = 100.0
 texture_under = ExtResource("5_jdgnk")

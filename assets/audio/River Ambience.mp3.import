@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dssebcmpuj3pr"
+path="res://.godot/imported/River Ambience.mp3-862c211b430caecf680c00d8a8e8a051.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/River Ambience.mp3"
+dest_files=["res://.godot/imported/River Ambience.mp3-862c211b430caecf680c00d8a8e8a051.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
