@@ -1,0 +1,253 @@
+[gd_scene format=3 uid="uid://de80c3rdol81b"]
+
+[ext_resource type="Script" uid="uid://cxhantc75eu2m" path="res://navigation_mission_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://ba7c2b30mum44" path="res://minimap_view.gd" id="2_map"]
+[ext_resource type="Texture2D" uid="uid://dhlo7sgvtwdkf" path="res://assets/ui/fuel_can_pixel.svg" id="3_fuel"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dark"]
+bg_color = Color(0.17, 0.1, 0.28, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.96, 0.84, 0.63, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="FuelBarBackground"]
+bg_color = Color(0.08, 0.08, 0.13, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.88, 0.82, 0.7, 1)
+
+[sub_resource type="StyleBoxFlat" id="FuelBarFill"]
+bg_color = Color(0.28, 0.78, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cream"]
+bg_color = Color(0.96, 0.84, 0.63, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.31, 0.2, 0.35, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="NavigationMissionHUD" type="CanvasLayer" unique_id=592631850]
+script = ExtResource("1_hud")
+
+[node name="Overlay" type="Control" parent="." unique_id=1986846167]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="Panel" parent="Overlay" unique_id=1414021271]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 38.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dark")
+
+[node name="HeartsLabel" type="Label" parent="Overlay/TopBar" unique_id=675567221]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 82.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(1, 0.28, 0.35, 1)
+theme_override_font_sizes/font_size = 19
+text = "♥ ♥ ♥"
+vertical_alignment = 1
+
+[node name="FuelIcon" type="TextureRect" parent="Overlay/TopBar" unique_id=2036795821]
+layout_mode = 0
+offset_left = 73.0
+offset_top = 1.0
+offset_right = 105.0
+offset_bottom = 33.0
+texture = ExtResource("3_fuel")
+stretch_mode = 5
+
+[node name="FuelBar" type="ProgressBar" parent="Overlay/TopBar" unique_id=788106371]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 10.0
+offset_right = 199.0
+offset_bottom = 28.0
+theme_override_styles/background = SubResource("FuelBarBackground")
+theme_override_styles/fill = SubResource("FuelBarFill")
+step = 1.0
+value = 70.0
+show_percentage = false
+
+[node name="ProgressLabel" type="Label" parent="Overlay/TopBar" unique_id=1729031591]
+layout_mode = 0
+offset_left = 312.0
+offset_top = 5.0
+offset_right = 401.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "DELIVERIES  0/3"
+vertical_alignment = 1
+
+[node name="ToggleMissionBtn" type="Button" parent="Overlay/TopBar" unique_id=2026920783]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 6.0
+offset_right = 478.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 10
+text = "TASKS"
+
+[node name="LevelLabel" type="Label" parent="Overlay/TopBar" unique_id=811860625]
+layout_mode = 0
+offset_left = 494.0
+offset_top = 6.0
+offset_right = 616.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.88, 0.47, 1)
+theme_override_font_sizes/font_size = 10
+text = "LEVEL 1 — LOW WATER"
+vertical_alignment = 1
+
+[node name="MiniMapPanel" type="Panel" parent="Overlay" unique_id=1224394124]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 44.0
+offset_right = 635.0
+offset_bottom = 144.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dark")
+
+[node name="RiverMapRect" type="Control" parent="Overlay/MiniMapPanel" unique_id=1162955192]
+texture_filter = 1
+anchors_preset = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 95.0
+script = ExtResource("2_map")
+
+[node name="ExpandBtn" type="Button" parent="Overlay/MiniMapPanel" unique_id=334590233]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 71.0
+offset_right = 92.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 10
+text = "FULL"
+
+[node name="MissionPanel" type="Panel" parent="Overlay" unique_id=2061038976]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 82.0
+offset_right = 241.0
+offset_bottom = 193.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cream")
+
+[node name="MissionList" type="VBoxContainer" parent="Overlay/MissionPanel" unique_id=1532368468]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 229.0
+offset_bottom = 104.0
+theme_override_constants/separation = 2
+
+[node name="Longhouse1Task" type="CheckBox" parent="Overlay/MissionPanel/MissionList" unique_id=84817228]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(190, 25)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.039215688, 0.039215688, 0.039215688, 1)
+disabled = true
+text = "Longhouse 1 — Medicine"
+
+[node name="Longhouse2Task" type="CheckBox" parent="Overlay/MissionPanel/MissionList" unique_id=964196013]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(190, 25)
+layout_mode = 2
+disabled = true
+text = "Longhouse 2 — Food"
+
+[node name="Longhouse3Task" type="CheckBox" parent="Overlay/MissionPanel/MissionList" unique_id=637654443]
+modulate = Color(0, 0, 0, 1)
+custom_minimum_size = Vector2(190, 25)
+layout_mode = 2
+disabled = true
+text = "Longhouse 3 — Supplies"
+
+[node name="ObjectivePanel" type="Panel" parent="Overlay" unique_id=179347444]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 45.0
+offset_right = 240.0
+offset_bottom = 77.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cream")
+
+[node name="ObjectiveLabel" type="Label" parent="Overlay/ObjectivePanel" unique_id=71040024]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 222.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(0.16, 0.1, 0.18, 1)
+theme_override_font_sizes/font_size = 13
+text = "Deliver medicine to Longhouse 1"
+vertical_alignment = 1
+
+[node name="RouteMapModal" type="Control" parent="Overlay" unique_id=650891892]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="Overlay/RouteMapModal" unique_id=330932884]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.72)
+
+[node name="MapFrame" type="Panel" parent="Overlay/RouteMapModal" unique_id=1987111888]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 48.0
+offset_right = 595.0
+offset_bottom = 315.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dark")
+
+[node name="BigMapRect" type="Control" parent="Overlay/RouteMapModal/MapFrame" unique_id=1233566651]
+texture_filter = 1
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 541.0
+offset_bottom = 258.0
+script = ExtResource("2_map")
+large_map = true
+
+[node name="CloseRouteBtn" type="Button" parent="Overlay/RouteMapModal/MapFrame" unique_id=1645469600]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 12.0
+offset_right = 535.0
+offset_bottom = 42.0
+text = "X"
+
+[connection signal="pressed" from="Overlay/TopBar/ToggleMissionBtn" to="." method="_on_toggle_mission_pressed"]
+[connection signal="pressed" from="Overlay/MiniMapPanel/ExpandBtn" to="." method="_on_expand_map_pressed"]
+[connection signal="pressed" from="Overlay/RouteMapModal/MapFrame/CloseRouteBtn" to="." method="_on_close_map_pressed"]

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://de80c3rdol81b"]
+[gd_scene format=3 uid="uid://cpiublgqdypnh"]
 
 [ext_resource type="Script" uid="uid://cxhantc75eu2m" path="res://navigation_mission_hud.gd" id="1_hud"]
 [ext_resource type="Script" uid="uid://ba7c2b30mum44" path="res://minimap_view.gd" id="2_map"]

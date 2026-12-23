@@ -1,6 +1,8 @@
 
 extends Node2D
 
+signal hearts_changed(current_hearts: int, maximum_hearts: int)
+
 @export var speed: float = 300.0
 
 # BOAT HEALTH SYSTEM
@@ -97,7 +99,7 @@ func _input(event):
 			# TEST DAMAGE - H
 			if event.keycode == KEY_H:
 				print("H DETECTED!")
-			take_obstacle_hit()
+				take_obstacle_hit()
 
 			# TEST REPAIR - R
 			if event.keycode == KEY_R:
@@ -128,6 +130,7 @@ func update_hearts_display() -> void:
 			hearts_text += " "
 		hearts_text += "♥" if i < hearts else "♡"
 	$CanvasLayer/Control/HeartsDisplay.text = hearts_text
+	hearts_changed.emit(hearts, max_hearts)
 
 # UPDATE BOAT CONDITION HUD
 func update_boat_condition():
