@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsbgpx6qvn3b5"
-path="res://.godot/imported/framee_1.png-bc3c7aedbeac41c8e9f0179cc9dff19f.ctex"
+uid="uid://cq8yv3xhiv0f8"
+path="res://.godot/imported/GameOverBackground.png-4a354af96f7b26ed619fde9a53a98382.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://BOAT_CROP/framee_1.png"
-dest_files=["res://.godot/imported/framee_1.png-bc3c7aedbeac41c8e9f0179cc9dff19f.ctex"]
+source_file="res://assets/ui/GameOverBackground.png"
+dest_files=["res://.godot/imported/GameOverBackground.png-4a354af96f7b26ed619fde9a53a98382.ctex"]
 
 [params]
 

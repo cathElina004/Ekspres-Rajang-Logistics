@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f1m4pgcn6b7x"
-path="res://.godot/imported/framee_4.png-d2fbe4a6faf1dbfa7dd772f64b7d92a7.ctex"
+uid="uid://b83cydujkcgil"
+path="res://.godot/imported/DamageSmoke.png-62825d56e197f4e4f097697b2f9d40ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://BOAT_CROP/framee_4.png"
-dest_files=["res://.godot/imported/framee_4.png-d2fbe4a6faf1dbfa7dd772f64b7d92a7.ctex"]
+source_file="res://assets/boat/DamageSmoke.png"
+dest_files=["res://.godot/imported/DamageSmoke.png-62825d56e197f4e4f097697b2f9d40ac.ctex"]
 
 [params]
 
