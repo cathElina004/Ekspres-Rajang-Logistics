@@ -1,323 +1,323 @@
 {
   "description": "Static NPC and riverside building PNG sprites for Godot. Source dimensions in pixels. Every weather edition has identical sprite sizes and alpha silhouettes; weather changes are palette and wetness highlights.",
   "tile_size": [
-    32,
-    32
+	32,
+	32
   ],
   "npc_atlas_size": [
-    128,
-    96
+	128,
+	96
   ],
   "building_atlas_size": [
-    384,
-    288
+	384,
+	288
   ],
   "building_slot": [
-    128,
-    96
+	128,
+	96
   ],
   "seasons": [
-    "Normal",
-    "LowWater",
-    "HighWater",
+	"Normal",
+	"LowWater",
+	"HighWater",
     "Stormy"
   ],
   "npcs": [
-    {
-      "name": "Dock_Worker",
-      "region": [
-        0,
-        0,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Fisherman",
-      "region": [
-        32,
-        0,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Doctor",
-      "region": [
-        64,
-        0,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Nurse",
-      "region": [
-        96,
-        0,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Teacher",
-      "region": [
-        0,
-        32,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Student",
-      "region": [
-        32,
-        32,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Shopkeeper",
-      "region": [
-        64,
-        32,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Longhouse_Elder",
-      "region": [
-        96,
-        32,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Villager_Man",
-      "region": [
-        0,
-        64,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Villager_Woman",
-      "region": [
-        32,
-        64,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "River_Rescue",
-      "region": [
-        64,
-        64,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Mechanic",
-      "region": [
-        96,
-        64,
-        32,
-        32
-      ],
-      "size": [
-        32,
-        32
-      ],
-      "pivot": "bottom-center"
-    }
+	{
+	  "name": "Dock_Worker",
+	  "region": [
+		0,
+		0,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Fisherman",
+	  "region": [
+		32,
+		0,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Doctor",
+	  "region": [
+		64,
+		0,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Nurse",
+	  "region": [
+		96,
+		0,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Teacher",
+	  "region": [
+		0,
+		32,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Student",
+	  "region": [
+		32,
+		32,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Shopkeeper",
+	  "region": [
+		64,
+		32,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Longhouse_Elder",
+	  "region": [
+		96,
+		32,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Villager_Man",
+	  "region": [
+		0,
+		64,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Villager_Woman",
+	  "region": [
+		32,
+		64,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "River_Rescue",
+	  "region": [
+		64,
+		64,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Mechanic",
+	  "region": [
+		96,
+		64,
+		32,
+		32
+	  ],
+	  "size": [
+		32,
+		32
+	  ],
+	  "pivot": "bottom-center"
+	}
   ],
   "buildings": [
-    {
-      "name": "Hospital",
-      "region": [
-        0,
-        0,
-        96,
-        96
-      ],
-      "size": [
-        96,
-        96
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "School",
-      "region": [
-        128,
-        0,
-        128,
-        96
-      ],
-      "size": [
-        128,
-        96
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Longhouse",
-      "region": [
-        256,
-        32,
-        128,
-        64
-      ],
-      "size": [
-        128,
-        64
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Sibu_Jetty",
-      "region": [
-        32,
-        96,
-        64,
-        96
-      ],
-      "size": [
-        64,
-        96
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Provision_Shop",
-      "region": [
-        160,
-        128,
-        64,
-        64
-      ],
-      "size": [
-        64,
-        64
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Cargo_Warehouse",
-      "region": [
-        256,
-        96,
-        96,
-        96
-      ],
-      "size": [
-        96,
-        96
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Stilt_House",
-      "region": [
-        32,
-        224,
-        64,
-        64
-      ],
-      "size": [
-        64,
-        64
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Community_Hall",
-      "region": [
-        128,
-        192,
-        96,
-        96
-      ],
-      "size": [
-        96,
-        96
-      ],
-      "pivot": "bottom-center"
-    },
-    {
-      "name": "Fuel_Station",
-      "region": [
-        256,
-        224,
-        96,
-        64
-      ],
-      "size": [
-        96,
-        64
-      ],
-      "pivot": "bottom-center"
-    }
+	{
+	  "name": "Hospital",
+	  "region": [
+		0,
+		0,
+		96,
+		96
+	  ],
+	  "size": [
+		96,
+		96
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "School",
+	  "region": [
+		128,
+		0,
+		128,
+		96
+	  ],
+	  "size": [
+		128,
+		96
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Longhouse",
+	  "region": [
+		256,
+		32,
+		128,
+		64
+	  ],
+	  "size": [
+		128,
+		64
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Sibu_Jetty",
+	  "region": [
+		32,
+		96,
+		64,
+		96
+	  ],
+	  "size": [
+		64,
+		96
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Provision_Shop",
+	  "region": [
+		160,
+		128,
+		64,
+		64
+	  ],
+	  "size": [
+		64,
+		64
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Cargo_Warehouse",
+	  "region": [
+		256,
+		96,
+		96,
+		96
+	  ],
+	  "size": [
+		96,
+		96
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Stilt_House",
+	  "region": [
+		32,
+		224,
+		64,
+		64
+	  ],
+	  "size": [
+		64,
+		64
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Community_Hall",
+	  "region": [
+		128,
+		192,
+		96,
+		96
+	  ],
+	  "size": [
+		96,
+		96
+	  ],
+	  "pivot": "bottom-center"
+	},
+	{
+	  "name": "Fuel_Station",
+	  "region": [
+		256,
+		224,
+		96,
+		64
+	  ],
+	  "size": [
+		96,
+		64
+	  ],
+	  "pivot": "bottom-center"
+	}
   ]
 }

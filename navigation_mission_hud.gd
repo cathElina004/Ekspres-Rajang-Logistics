@@ -3,22 +3,23 @@ extends CanvasLayer
 signal active_destination_changed(destination_id: String)
 signal delivery_progress_changed(completed_count: int, total_count: int)
 signal all_deliveries_completed
+signal level_completed(level_number: int)
+signal next_level_requested(level_number: int)
 
-# Provisional mapping from the current game concept. Confirm with the group.
-const MISSIONS: Array[Dictionary] = [
+const DEFAULT_MISSIONS: Array[Dictionary] = [
 	{"id": "longhouse_1", "destination": "Longhouse 1", "package": "Medicine"},
 	{"id": "longhouse_2", "destination": "Longhouse 2", "package": "Food"},
 	{"id": "longhouse_3", "destination": "Longhouse 3", "package": "Supplies"},
 ]
-
-const LEVEL_NAMES: Dictionary = {
-	1: "LOW WATER",
-	2: "HIGH WATER",
-	3: "STORM",
-}
+const LEVEL_NAMES: Dictionary = {1: "LOW WATER", 2: "HIGH WATER", 3: "STORM"}
 
 var active_index: int = 0
 var current_level: int = 1
+var missions: Array[Dictionary] = DEFAULT_MISSIONS.duplicate(true)
+var level_names: Dictionary = LEVEL_NAMES.duplicate(true)
+var tracked_boat: Node2D
+var tracked_world_bounds: Rect2 = Rect2()
+var completion_pending: bool = false
 
 @onready var objective_label: Label = $Overlay/ObjectivePanel/ObjectiveLabel
 @onready var hearts_label: Label = $Overlay/TopBar/HeartsLabel
@@ -29,6 +30,8 @@ var current_level: int = 1
 @onready var route_map_modal: Control = $Overlay/RouteMapModal
 @onready var mini_map: Control = $Overlay/MiniMapPanel/RiverMapRect
 @onready var big_map: Control = $Overlay/RouteMapModal/MapFrame/BigMapRect
+@onready var completion_panel: Panel = $Overlay/LevelCompletePanel
+@onready var completion_label: Label = $Overlay/LevelCompletePanel/CompletionLabel
 @onready var task_checks: Array[CheckBox] = [
 	$Overlay/MissionPanel/MissionList/Longhouse1Task,
 	$Overlay/MissionPanel/MissionList/Longhouse2Task,
@@ -37,27 +40,58 @@ var current_level: int = 1
 
 
 func _ready() -> void:
+	completion_panel.hide()
 	_refresh_display()
 	_emit_active_destination()
+
+
+func _process(_delta: float) -> void:
+	if not is_instance_valid(tracked_boat):
+		return
+	if tracked_world_bounds.size.x <= 0.0 or tracked_world_bounds.size.y <= 0.0:
+		return
+	var boat_position := tracked_boat.global_position
+	var normalized_position := Vector2(
+		(boat_position.x - tracked_world_bounds.position.x) / tracked_world_bounds.size.x,
+		(boat_position.y - tracked_world_bounds.position.y) / tracked_world_bounds.size.y
+	)
+	set_boat_map_position(normalized_position)
 
 
 func get_active_destination_id() -> String:
-	if active_index >= MISSIONS.size():
+	if active_index >= missions.size():
 		return ""
-	return str(MISSIONS[active_index]["id"])
+	return str(missions[active_index].get("id", ""))
 
 
 func get_progress() -> Vector2i:
-	return Vector2i(mini(active_index, MISSIONS.size()), MISSIONS.size())
+	return Vector2i(mini(active_index, missions.size()), missions.size())
 
 
-func set_level(level_number: int) -> void:
+func set_level(level_number: int, level_missions: Array[Dictionary] = []) -> void:
 	current_level = clampi(level_number, 1, 3)
 	active_index = 0
+	completion_pending = false
+	completion_panel.hide()
+	missions = level_missions.duplicate(true) if not level_missions.is_empty() else DEFAULT_MISSIONS.duplicate(true)
+	_apply_mission_map_positions()
 	mission_panel.hide()
 	_refresh_display()
-	delivery_progress_changed.emit(0, MISSIONS.size())
+	delivery_progress_changed.emit(0, missions.size())
 	_emit_active_destination()
+
+
+func set_level_data(level_number: int, level_name: String, level_missions: Array[Dictionary], route_points: PackedVector2Array = PackedVector2Array()) -> void:
+	level_names[level_number] = level_name
+	set_level(level_number, level_missions)
+	if route_points.size() >= 2:
+		mini_map.set_route_points(route_points)
+		big_map.set_route_points(route_points)
+
+
+func bind_boat_tracking(boat: Node2D, world_bounds: Rect2) -> void:
+	tracked_boat = boat
+	tracked_world_bounds = world_bounds
 
 
 func set_hearts(current: int, maximum: int = 3) -> void:
@@ -76,16 +110,22 @@ func set_fuel_percent(percent: float) -> void:
 
 
 func complete_delivery(destination_id: String) -> bool:
-	# Call after the boat reaches the active dock and the player presses Deliver.
-	if active_index >= MISSIONS.size() or destination_id != get_active_destination_id():
+	if completion_pending or active_index >= missions.size() or destination_id != get_active_destination_id():
 		return false
-
 	active_index += 1
 	_refresh_display()
-	delivery_progress_changed.emit(mini(active_index, MISSIONS.size()), MISSIONS.size())
-
-	if active_index >= MISSIONS.size():
+	delivery_progress_changed.emit(mini(active_index, missions.size()), missions.size())
+	if active_index >= missions.size():
+		completion_pending = true
+		if current_level < 3:
+			completion_label.text = "LEVEL %d COMPLETE!\nNext: LEVEL %d" % [current_level, current_level + 1]
+		else:
+			completion_label.text = "ALL LEVELS COMPLETE!\nGreat work, captain!"
+		completion_panel.show()
 		all_deliveries_completed.emit()
+		level_completed.emit(current_level)
+		if current_level < 3:
+			get_tree().create_timer(1.8).timeout.connect(_request_next_level)
 	else:
 		_emit_active_destination()
 	return true
@@ -93,40 +133,58 @@ func complete_delivery(destination_id: String) -> bool:
 
 func reset_progress() -> void:
 	active_index = 0
+	completion_pending = false
+	completion_panel.hide()
 	_refresh_display()
-	delivery_progress_changed.emit(0, MISSIONS.size())
+	delivery_progress_changed.emit(0, missions.size())
 	_emit_active_destination()
 
 
 func set_boat_map_position(normalized_position: Vector2) -> void:
-	# World integration should convert the boat's GameWorld position to 0..1.
 	mini_map.set_boat_position(normalized_position)
 	big_map.set_boat_position(normalized_position)
 
 
-func _refresh_display() -> void:
-	var level_name: String = str(LEVEL_NAMES.get(current_level, "LOW WATER"))
-	level_label.text = "LEVEL %d — %s" % [current_level, level_name]
-	var completed: int = mini(active_index, MISSIONS.size())
-	progress_label.text = "DELIVERIES  %d/3" % completed
-	for index in range(task_checks.size()):
-		task_checks[index].button_pressed = index < completed
+func _request_next_level() -> void:
+	if is_inside_tree() and current_level < 3:
+		next_level_requested.emit(current_level + 1)
 
-	if completed >= MISSIONS.size():
+
+func _apply_mission_map_positions() -> void:
+	var positions: Dictionary = {}
+	for mission in missions:
+		if mission.has("id") and mission.has("map_position"):
+			positions[str(mission["id"])] = mission["map_position"]
+	mini_map.set_destination_positions(positions)
+	big_map.set_destination_positions(positions)
+
+
+func _refresh_display() -> void:
+	var level_name: String = str(level_names.get(current_level, "LOW WATER"))
+	level_label.text = "LEVEL %d — %s" % [current_level, level_name]
+	var completed: int = mini(active_index, missions.size())
+	progress_label.text = "DELIVERIES  %d/%d" % [completed, missions.size()]
+	for index in range(task_checks.size()):
+		var has_mission := index < missions.size()
+		task_checks[index].visible = has_mission
+		if has_mission:
+			var mission: Dictionary = missions[index]
+			task_checks[index].text = "%s — %s" % [mission.get("destination", "Longhouse"), mission.get("package", "Cargo")]
+			task_checks[index].button_pressed = index < completed
+	if completed >= missions.size():
 		objective_label.text = "All deliveries complete!"
 	else:
-		var mission: Dictionary = MISSIONS[active_index]
-		objective_label.text = "Deliver %s to %s" % [mission["package"], mission["destination"]]
-
+		var mission: Dictionary = missions[active_index]
+		objective_label.text = "Deliver %s to %s" % [mission.get("package", "Cargo"), mission.get("destination", "Longhouse")]
 	var delivered_ids: Array[String] = []
 	for index in range(completed):
-		delivered_ids.append(str(MISSIONS[index]["id"]))
+		delivered_ids.append(str(missions[index].get("id", "")))
 	mini_map.set_mission_markers(get_active_destination_id(), delivered_ids)
 	big_map.set_mission_markers(get_active_destination_id(), delivered_ids)
 
 
 func _emit_active_destination() -> void:
-	var destination_id: String = get_active_destination_id()
+	var destination_id := get_active_destination_id()
 	if not destination_id.is_empty():
 		active_destination_changed.emit(destination_id)
 

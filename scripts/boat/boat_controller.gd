@@ -9,7 +9,7 @@ signal critical_timer_updated(time_left: float)
 @export_group("Boat Movement")
 @export var forward_speed: float = 150.0
 @export var reverse_speed: float = 65.0
-@export var turn_speed: float = 2.0
+@export var turn_speed: float = 3.2
 @export var acceleration: float = 100.0
 @export var deceleration: float = 140.0
 
@@ -34,6 +34,8 @@ var main_menu_scene_path: String = ""
 var current_health: float = 100.0
 var current_speed: float = 0.0
 var current_condition: String = "Healthy"
+var river_texture_cache: Dictionary = {}
+var active_river_map: TileMapLayer
 
 var is_destroyed: bool = false
 var is_u_turning: bool = false
@@ -52,6 +54,8 @@ var is_critical_timer_running: bool = false
 # -------------------------
 # NODE REFERENCES
 # -------------------------
+
+@onready var water_splash: AnimatedSprite2D = get_node_or_null("WaterSplash") as AnimatedSprite2D
 
 @onready var damage_smoke: GPUParticles2D = get_node_or_null("DamageSmoke") as GPUParticles2D
 
@@ -134,14 +138,29 @@ func _physics_process(delta: float) -> void:
 	handle_movement(delta)
 	handle_u_turn(delta)
 
+	if velocity.length_squared() > 0.0 and not _boat_fits_in_river(global_position + velocity * delta):
+		velocity = Vector2.ZERO
+		current_speed = 0.0
 	move_and_slide()
-
+	update_boat_effects()
 	check_collision_damage(delta)
 
 
-# -------------------------
 # HEALTH BAR HUD
 # -------------------------
+
+func update_boat_effects() -> void:
+	if water_splash == null:
+		return
+
+	if absf(current_speed) > 1.0:
+		water_splash.position.y = 26.0 if current_speed >= 0.0 else -26.0
+		if not water_splash.is_playing():
+			water_splash.play("wake")
+	elif water_splash.is_playing():
+		water_splash.stop()
+		water_splash.frame = 0
+
 
 func _on_health_changed(current: float, maximum: float) -> void:
 	if health_bar == null:
@@ -157,28 +176,22 @@ func _on_health_changed(current: float, maximum: float) -> void:
 # -------------------------
 
 func handle_movement(delta: float) -> void:
-	var forward_input := Input.get_action_strength("boat_forward")
-	var reverse_input := Input.get_action_strength("boat_reverse")
-
-	var turn_input := Input.get_action_strength("boat_right") - Input.get_action_strength("boat_left")
+	var horizontal_input := Input.get_action_strength("boat_right") - Input.get_action_strength("boat_left")
+	var vertical_input := Input.get_action_strength("boat_reverse") - Input.get_action_strength("boat_forward")
+	var direction := Vector2(horizontal_input, vertical_input)
 
 	if is_u_turning:
 		return
 
-	if forward_input > 0.0:
+	if direction.length_squared() > 0.0:
+		direction = direction.normalized()
 		current_speed = move_toward(
 			current_speed,
 			get_current_forward_speed(),
 			acceleration * delta
 		)
-
-	elif reverse_input > 0.0:
-		current_speed = move_toward(
-			current_speed,
-			-reverse_speed,
-			acceleration * delta
-		)
-
+		var target_rotation := direction.angle() + PI / 2.0
+		rotation = rotate_toward(rotation, target_rotation, turn_speed * delta)
 	else:
 		current_speed = move_toward(
 			current_speed,
@@ -186,11 +199,58 @@ func handle_movement(delta: float) -> void:
 			deceleration * delta
 		)
 
-	if abs(current_speed) > 1.0:
-		rotation += turn_input * turn_speed * delta * sign(current_speed)
-
 	velocity = Vector2.UP.rotated(rotation) * current_speed
 
+func _get_active_river_map() -> TileMapLayer:
+	if active_river_map != null and active_river_map.visible:
+		return active_river_map
+	active_river_map = null
+	var world := get_parent()
+	if world == null:
+		return null
+	for map_name in ["Level1", "LevelTwo", "LevelThree"]:
+		var candidate := world.get_node_or_null(map_name) as TileMapLayer
+		if candidate != null and candidate.visible:
+			active_river_map = candidate
+			return active_river_map
+	return null
+
+
+func _boat_fits_in_river(test_position: Vector2) -> bool:
+	var offsets: Array[Vector2] = [
+		Vector2.ZERO,
+		Vector2(-7, -15), Vector2(7, -15),
+		Vector2(-7, 15), Vector2(7, 15),
+	]
+	for offset in offsets:
+		if not _is_water_at(test_position + offset.rotated(rotation)):
+			return false
+	return true
+
+
+func _is_water_at(world_position: Vector2) -> bool:
+	var layer := _get_active_river_map()
+	if layer == null or layer.tile_set == null:
+		return true
+	var cell := layer.local_to_map(layer.to_local(world_position))
+	var source_id := layer.get_cell_source_id(cell)
+	if source_id < 0:
+		return false
+	var source := layer.tile_set.get_source(source_id) as TileSetAtlasSource
+	if source == null or source.texture == null:
+		return false
+	var image := river_texture_cache.get(source_id) as Image
+	if image == null:
+		image = source.texture.get_image()
+		if image == null:
+			return false
+		river_texture_cache[source_id] = image
+	var region := source.get_tile_texture_region(layer.get_cell_atlas_coords(cell))
+	var center := region.position + region.size / 2
+	var color := image.get_pixel(center.x, center.y)
+	# The water is blue and the bank is brown; only green land is blocked.
+	var is_green_land := color.a > 0.5 and color.g > 0.25 and color.g > color.r * 1.05 and color.g > color.b * 1.2
+	return not is_green_land
 
 func get_current_forward_speed() -> float:
 	match current_condition:

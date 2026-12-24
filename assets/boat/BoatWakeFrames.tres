@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://7qbrkdiqy381"]
+
+[ext_resource type="Texture2D" uid="uid://cq87nrih02vgf" path="res://BOAT_CROP/framee_2.png" id="1_wake"]
+[ext_resource type="Texture2D" uid="uid://nwpt2vxo22pw" path="res://BOAT_CROP/framee_3.png" id="2_wake"]
+[ext_resource type="Texture2D" uid="uid://f1m4pgcn6b7x" path="res://BOAT_CROP/framee_4.png" id="3_wake"]
+
+[sub_resource type="AtlasTexture" id="WakeFrame1"]
+atlas = ExtResource("1_wake")
+region = Rect2(0, 101, 112, 20)
+
+[sub_resource type="AtlasTexture" id="WakeFrame2"]
+atlas = ExtResource("2_wake")
+region = Rect2(3, 104, 112, 20)
+
+[sub_resource type="AtlasTexture" id="WakeFrame3"]
+atlas = ExtResource("3_wake")
+region = Rect2(6, 104, 112, 20)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("WakeFrame1")
+}, {
+"duration": 1.0,
+"texture": SubResource("WakeFrame2")
+}, {
+"duration": 1.0,
+"texture": SubResource("WakeFrame3")
+}],
+"loop": 1,
+"name": &"wake",
+"speed": 5.0
+}]
