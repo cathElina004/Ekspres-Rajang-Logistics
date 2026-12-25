@@ -149,31 +149,34 @@ visible = false
 layout_mode = 0
 offset_left = 10.0
 offset_top = 82.0
-offset_right = 226.0
-offset_bottom = 193.0
+offset_right = 255.0
+offset_bottom = 194.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_cream")
 
 [node name="MissionList" type="VBoxContainer" parent="Overlay/MissionPanel" unique_id=1873973328]
 layout_mode = 0
 offset_left = 8.0
 offset_top = 7.0
-offset_right = 207.0
-offset_bottom = 102.0
+offset_right = 229.0
+offset_bottom = 108.0
 theme_override_constants/separation = 2
 
 [node name="Longhouse1Task" type="CheckBox" parent="Overlay/MissionPanel/MissionList" unique_id=1702759613]
+modulate = Color(0.01, 0.01, 0.01, 1)
 custom_minimum_size = Vector2(190, 25)
 layout_mode = 2
 disabled = true
 text = "Longhouse 1 — Medicine"
 
 [node name="Longhouse2Task" type="CheckBox" parent="Overlay/MissionPanel/MissionList" unique_id=1777480869]
+modulate = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(190, 25)
 layout_mode = 2
 disabled = true
 text = "Longhouse 2 — Food"
 
 [node name="Longhouse3Task" type="CheckBox" parent="Overlay/MissionPanel/MissionList" unique_id=288025378]
+modulate = Color(0, 0, 0, 1)
 custom_minimum_size = Vector2(190, 25)
 layout_mode = 2
 disabled = true
@@ -197,6 +200,28 @@ theme_override_colors/font_color = Color(0.16, 0.1, 0.18, 1)
 theme_override_font_sizes/font_size = 13
 text = "Deliver medicine to Longhouse 1"
 vertical_alignment = 1
+
+[node name="ActionButtons" type="Control" parent="Overlay" unique_id=423371573]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RefuelButton" type="Button" parent="Overlay/ActionButtons" unique_id=441982731]
+layout_mode = 0
+offset_left = 526.0
+offset_top = 318.0
+offset_right = 632.0
+offset_bottom = 352.0
+theme_override_colors/font_color = Color(0.16, 0.1, 0.18, 1)
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("StyleBoxFlat_cream")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dark")
+text = "REFUEL"
+icon = ExtResource("3_fuel")
 
 [node name="RouteMapModal" type="Control" parent="Overlay" unique_id=1611725617]
 visible = false

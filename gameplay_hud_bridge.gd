@@ -9,9 +9,9 @@ const LEVEL_SETTINGS: Dictionary = {
 }
 
 const DEFAULT_MISSIONS: Array[Dictionary] = [
-	{"id": "longhouse_1", "destination": "Sarikei Longhouse", "package": "Medicine", "map_position": Vector2(0.57, 0.72), "world_node_path": NodePath("Buildings/BLevel1/Longhouse 1（Level 1）")},
-	{"id": "longhouse_2", "destination": "Longhouse 2", "package": "Food", "map_position": Vector2(0.68, 0.49), "world_node_path": NodePath("Buildings/BLevel1/Longhouse 2（Level 1）")},
-	{"id": "longhouse_3", "destination": "Longhouse 3", "package": "Supplies", "map_position": Vector2(0.89, 0.34), "world_node_path": NodePath("Buildings/BLevel1/StiltHouse/Longhouse 3（Level 1）")},
+	{"id": "longhouse_1", "destination": "Sarikei", "package": "Medicine", "map_position": Vector2(0.57, 0.72), "world_node_path": NodePath("Buildings/BLevel1/Longhouse 1（Level 1）")},
+	{"id": "longhouse_2", "destination": "Bintangor", "package": "Food", "map_position": Vector2(0.68, 0.49), "world_node_path": NodePath("Buildings/BLevel1/Longhouse 2（Level 1）")},
+	{"id": "longhouse_3", "destination": "Sibu", "package": "Supplies", "map_position": Vector2(0.89, 0.34), "world_node_path": NodePath("Buildings/BLevel1/StiltHouse/Longhouse 3（Level 1）")},
 ]
 
 const SUPPLY_HOUSE_PATH: NodePath = NodePath("Buildings/BLevel1/Supply house （Level 1）")
@@ -30,11 +30,25 @@ var missions_by_level: Dictionary = {
 func _ready() -> void:
 	_set_active_level(current_level)
 	mission_hud.next_level_requested.connect(_on_next_level_requested)
+	mission_hud.refuel_requested.connect(_on_refuel_requested)
 	_bind_boat_and_hud()
 	if player_boat.has_signal("fuel_changed"):
 		player_boat.connect("fuel_changed", Callable(mission_hud, "set_fuel_percent"))
+		mission_hud.set_fuel_percent(float(player_boat.get("current_fuel")) / maxf(float(player_boat.get("max_fuel")), 1.0) * 100.0)
+	if player_boat.has_signal("health_changed"):
+		player_boat.connect("health_changed", _on_boat_health_changed)
+		_on_boat_health_changed(float(player_boat.get("current_health")), float(player_boat.get("max_health")))
 	if player_boat.has_signal("delivery_completed"):
 		player_boat.connect("delivery_completed", _on_delivery_completed)
+
+
+func _on_boat_health_changed(current_health: float, maximum_health: float) -> void:
+	mission_hud.set_health(current_health, maximum_health)
+
+
+func _on_refuel_requested() -> void:
+	if player_boat.has_method("refuel"):
+		player_boat.call("refuel")
 
 
 func _process(_delta: float) -> void:
@@ -83,7 +97,8 @@ func _bind_boat_and_hud() -> void:
 		str(LEVEL_SETTINGS[current_level]["title"]),
 		level_missions
 	)
-	mission_hud.set_fuel_percent(100.0)
+	if player_boat.has_signal("fuel_changed"):
+		mission_hud.set_fuel_percent(float(player_boat.get("current_fuel")) / maxf(float(player_boat.get("max_fuel")), 1.0) * 100.0)
 
 
 func _world_position_to_normalized(world_position: Vector2, world_bounds: Rect2) -> Vector2:

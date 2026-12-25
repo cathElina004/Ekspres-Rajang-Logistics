@@ -5,11 +5,12 @@ signal delivery_progress_changed(completed_count: int, total_count: int)
 signal all_deliveries_completed
 signal level_completed(level_number: int)
 signal next_level_requested(level_number: int)
+signal refuel_requested
 
 const DEFAULT_MISSIONS: Array[Dictionary] = [
-	{"id": "longhouse_1", "destination": "Longhouse 1", "package": "Medicine", "map_position": Vector2(0.57, 0.72)},
-	{"id": "longhouse_2", "destination": "Longhouse 2", "package": "Food", "map_position": Vector2(0.68, 0.49)},
-	{"id": "longhouse_3", "destination": "Longhouse 3", "package": "Supplies", "map_position": Vector2(0.89, 0.34)},
+	{"id": "longhouse_1", "destination": "Sarikei", "package": "Medicine", "map_position": Vector2(0.57, 0.72)},
+	{"id": "longhouse_2", "destination": "Bintangor", "package": "Food", "map_position": Vector2(0.68, 0.49)},
+	{"id": "longhouse_3", "destination": "Sibu", "package": "Supplies", "map_position": Vector2(0.89, 0.34)},
 ]
 const LEVEL_NAMES: Dictionary = {1: "LOW WATER", 2: "HIGH WATER", 3: "STORM"}
 
@@ -32,6 +33,7 @@ var completion_pending: bool = false
 @onready var big_map: Control = $Overlay/RouteMapModal/MapFrame/BigMapRect
 @onready var completion_panel: Panel = $Overlay/LevelCompletePanel
 @onready var completion_label: Label = $Overlay/LevelCompletePanel/CompletionLabel
+@onready var refuel_button: Button = $Overlay/ActionButtons/RefuelButton
 @onready var task_checks: Array[CheckBox] = [
 	$Overlay/MissionPanel/MissionList/Longhouse1Task,
 	$Overlay/MissionPanel/MissionList/Longhouse2Task,
@@ -44,6 +46,7 @@ func _ready() -> void:
 	level_selector.add_item("LEVEL 2 — HIGH WATER", 2)
 	level_selector.add_item("LEVEL 3 — STORM", 3)
 	level_selector.item_selected.connect(_on_level_selected)
+	refuel_button.pressed.connect(_on_refuel_pressed)
 	completion_panel.hide()
 	_refresh_display()
 	_emit_active_destination()
@@ -114,8 +117,22 @@ func set_hearts(current: int, maximum: int = 3) -> void:
 	hearts_label.text = hearts_text
 
 
+func set_health(current_health: float, maximum_health: float) -> void:
+	if maximum_health <= 0.0:
+		set_hearts(0, 3)
+		return
+	var health_ratio := clampf(current_health / maximum_health, 0.0, 1.0)
+	var remaining_hearts := clampi(ceili(health_ratio * 3.0), 0, 3)
+	set_hearts(remaining_hearts, 3)
+
+
 func set_fuel_percent(percent: float) -> void:
 	fuel_bar.value = clampf(percent, 0.0, 100.0)
+	refuel_button.disabled = percent >= 100.0
+
+
+func _on_refuel_pressed() -> void:
+	refuel_requested.emit()
 
 
 func complete_delivery(destination_id: String) -> bool:

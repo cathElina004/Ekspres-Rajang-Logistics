@@ -2,6 +2,7 @@
 extends CharacterBody2D
 
 signal health_changed(current_health: float, max_health: float)
+signal fuel_changed(percent: float)
 signal condition_changed(condition_name: String)
 signal boat_destroyed
 signal critical_timer_updated(time_left: float)
@@ -13,9 +14,13 @@ signal critical_timer_updated(time_left: float)
 @export var acceleration: float = 100.0
 @export var deceleration: float = 140.0
 
+@export_group("Fuel")
+@export var max_fuel: float = 100.0
+@export var fuel_consumption_per_second: float = 1.0
+
 @export_group("Boat Health")
 @export var max_health: float = 100.0
-@export var damage_per_collision: float = 10.0
+@export var damage_per_collision: float = 34.0
 @export var collision_damage_cooldown: float = 0.8
 
 @export_range(0.0, 1.0)
@@ -29,9 +34,12 @@ var critical_threshold: float = 0.25
 
 @export_group("Game Over")
 @export_file("*.tscn")
+var game_over_scene_path: String = "res://GameOverScreen.tscn"
+@export_file("*.tscn")
 var main_menu_scene_path: String = ""
 
 var current_health: float = 100.0
+var current_fuel: float = 100.0
 var current_speed: float = 0.0
 var current_condition: String = "Healthy"
 var river_texture_cache: Dictionary = {}
@@ -61,46 +69,22 @@ var is_critical_timer_running: bool = false
 
 @onready var critical_timer_label: Label = get_node_or_null("BoatHUD/CriticalTimerLabel") as Label
 
-@onready var health_bar: TextureProgressBar = get_node_or_null("BoatHUD/HealthBar") as TextureProgressBar
-
-@onready var game_over_panel: Control = get_node_or_null("BoatHUD/GameOverPanel") as Control
-
-@onready var restart_button: Button = get_node_or_null("BoatHUD/GameOverPanel/GameOverButtons/RestartButton") as Button
-
-@onready var main_menu_button: Button = get_node_or_null("BoatHUD/GameOverPanel/GameOverButtons/MainMenuButton") as Button
-
-
 # -------------------------
 # READY
 # -------------------------
 
 func _ready() -> void:
 	max_health = maxf(max_health, 1.0)
+	max_fuel = maxf(max_fuel, 1.0)
 	critical_time_limit = maxf(critical_time_limit, 1.0)
 
 	current_health = max_health
+	current_fuel = max_fuel
 
 	condition_changed.connect(_on_condition_changed)
 	critical_timer_updated.connect(_on_critical_timer_updated)
-	health_changed.connect(_on_health_changed)
 
 	boat_destroyed.connect(_on_boat_destroyed)
-
-	# Hide Game Over at the beginning
-	if game_over_panel != null:
-		game_over_panel.hide()
-
-	# Connect Restart Button
-	if restart_button != null:
-		restart_button.pressed.connect(_on_restart_button_pressed)
-	else:
-		push_warning("RestartButton not found!")
-
-	# Connect Main Menu Button
-	if main_menu_button != null:
-		main_menu_button.pressed.connect(_on_main_menu_button_pressed)
-	else:
-		push_warning("MainMenuButton not found!")
 
 	if damage_smoke != null:
 		damage_smoke.emitting = false
@@ -108,14 +92,10 @@ func _ready() -> void:
 	if critical_timer_label != null:
 		critical_timer_label.visible = false
 
-	if health_bar != null:
-		health_bar.min_value = 0.0
-		health_bar.max_value = max_health
-		health_bar.value = current_health
-
 	update_boat_condition()
 
 	health_changed.emit(current_health, max_health)
+	fuel_changed.emit(100.0)
 	critical_timer_updated.emit(0.0)
 
 	_on_condition_changed(current_condition)
@@ -137,6 +117,7 @@ func _physics_process(delta: float) -> void:
 
 	handle_movement(delta)
 	handle_u_turn(delta)
+	_consume_fuel(delta)
 
 	if velocity.length_squared() > 0.0 and not _boat_fits_in_river(global_position + velocity * delta):
 		velocity = Vector2.ZERO
@@ -146,7 +127,7 @@ func _physics_process(delta: float) -> void:
 	check_collision_damage(delta)
 
 
-# HEALTH BAR HUD
+# BOAT EFFECTS
 # -------------------------
 
 func update_boat_effects() -> void:
@@ -162,20 +143,17 @@ func update_boat_effects() -> void:
 		water_splash.frame = 0
 
 
-func _on_health_changed(current: float, maximum: float) -> void:
-	if health_bar == null:
-		return
-
-	health_bar.min_value = 0.0
-	health_bar.max_value = maximum
-	health_bar.value = current
-
-
 # -------------------------
 # BOAT MOVEMENT
 # -------------------------
 
 func handle_movement(delta: float) -> void:
+	if current_fuel <= 0.0:
+		current_speed = 0.0
+		velocity = Vector2.ZERO
+		destroy_boat()
+		return
+
 	var horizontal_input := Input.get_action_strength("boat_right") - Input.get_action_strength("boat_left")
 	var vertical_input := Input.get_action_strength("boat_reverse") - Input.get_action_strength("boat_forward")
 	var direction := Vector2(horizontal_input, vertical_input)
@@ -200,6 +178,27 @@ func handle_movement(delta: float) -> void:
 		)
 
 	velocity = Vector2.UP.rotated(rotation) * current_speed
+
+
+func _consume_fuel(delta: float) -> void:
+	if absf(current_speed) <= 2.0 or current_fuel <= 0.0:
+		return
+	var previous_displayed_fuel := ceili(current_fuel)
+	current_fuel = maxf(current_fuel - fuel_consumption_per_second * delta, 0.0)
+	if ceili(current_fuel) != previous_displayed_fuel or current_fuel <= 0.0:
+		fuel_changed.emit((current_fuel / max_fuel) * 100.0)
+	if current_fuel <= 0.0:
+		current_speed = 0.0
+		velocity = Vector2.ZERO
+		destroy_boat()
+
+
+func refuel() -> void:
+	if is_destroyed or current_fuel >= max_fuel:
+		return
+	current_fuel = max_fuel
+	fuel_changed.emit(100.0)
+	print("Boat refueled!")
 
 func _get_active_river_map() -> TileMapLayer:
 	if active_river_map != null and active_river_map.visible:
@@ -499,38 +498,10 @@ func destroy_boat() -> void:
 # -------------------------
 
 func _on_boat_destroyed() -> void:
-	if game_over_panel != null:
-		game_over_panel.show()
-
-	print("GAME OVER PANEL SHOWN!")
-
-
-# -------------------------
-# RESTART BUTTON
-# -------------------------
-
-func _on_restart_button_pressed() -> void:
-	print("RESTART BUTTON PRESSED!")
-
-	reset_boat()
-
-
-# -------------------------
-# MAIN MENU BUTTON
-# -------------------------
-
-func _on_main_menu_button_pressed() -> void:
-	print("MAIN MENU BUTTON PRESSED!")
-
-	if main_menu_scene_path.is_empty():
-		push_warning("Please set Main Menu Scene Path in Boat Inspector!")
+	if game_over_scene_path.is_empty() or not ResourceLoader.exists(game_over_scene_path):
+		push_error("Game Over scene not found: " + game_over_scene_path)
 		return
-
-	if not ResourceLoader.exists(main_menu_scene_path):
-		push_error("Main Menu scene not found: " + main_menu_scene_path)
-		return
-
-	get_tree().change_scene_to_file(main_menu_scene_path)
+	get_tree().call_deferred("change_scene_to_file", game_over_scene_path)
 
 
 # -------------------------
@@ -555,9 +526,6 @@ func reset_boat() -> void:
 	k_was_pressed = false
 
 	current_condition = "Healthy"
-
-	if game_over_panel != null:
-		game_over_panel.hide()
 
 	if damage_smoke != null:
 		damage_smoke.emitting = false

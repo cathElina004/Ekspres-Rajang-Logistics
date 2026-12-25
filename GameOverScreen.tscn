@@ -1,9 +1,73 @@
 [gd_scene format=3 uid="uid://c00m5gmx0jdcn"]
 
-[node name="Control" type="Control" unique_id=1976191335]
+[ext_resource type="Script" uid="uid://c7uwpc5lgiv6g" path="res://GameOverScreen.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cq8yv3xhiv0f8" path="res://assets/ui/GameOverBackground.png" id="2_background"]
+[ext_resource type="FontFile" uid="uid://dfyj2flldgdsf" path="res://assets/fonts/PressStart2P-Regular.ttf" id="3_font"]
+
+[sub_resource type="StyleBoxFlat" id="GameOverButton"]
+bg_color = Color(0.13, 0.09, 0.17, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.82, 0.52, 1)
+
+[node name="GameOverScreen" type="Control" unique_id=692730575]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=791007027]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Buttons" type="Control" parent="." unique_id=605192982]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RestartButton" type="Button" parent="Buttons" unique_id=325302512]
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 0
+offset_left = 145.0
+offset_top = 304.0
+offset_right = 315.0
+offset_bottom = 346.0
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("GameOverButton")
+theme_override_styles/hover = SubResource("GameOverButton")
+text = "RESTART"
+
+[node name="MainMenuButton" type="Button" parent="Buttons" unique_id=1017424449]
+custom_minimum_size = Vector2(170, 42)
+layout_mode = 0
+offset_left = 325.0
+offset_top = 304.0
+offset_right = 495.0
+offset_bottom = 346.0
+theme_override_colors/font_color = Color(1, 0.9, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 10
+theme_override_styles/normal = SubResource("GameOverButton")
+theme_override_styles/hover = SubResource("GameOverButton")
+text = "MAIN MENU"

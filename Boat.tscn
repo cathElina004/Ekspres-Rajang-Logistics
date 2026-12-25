@@ -4,9 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://dy57yvaqm4nxb" path="res://assets/boat/boat_frame_01.png" id="2_henu8"]
 [ext_resource type="Texture2D" uid="uid://b83cydujkcgil" path="res://assets/boat/DamageSmoke.png" id="3_henu8"]
 [ext_resource type="FontFile" uid="uid://dfyj2flldgdsf" path="res://assets/fonts/PressStart2P-Regular.ttf" id="4_anwow"]
-[ext_resource type="Texture2D" uid="uid://cgk613hapfxj0" path="res://assets/ui/HealthBar_Frame.png" id="5_jdgnk"]
-[ext_resource type="Texture2D" uid="uid://ck6gqg2farjkb" path="res://assets/ui/HealthBar_Progress.png" id="6_1ylil"]
-[ext_resource type="Texture2D" uid="uid://cq8yv3xhiv0f8" path="res://assets/ui/GameOverBackground.png" id="7_1ylil"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(20, 40)
@@ -61,71 +58,3 @@ theme_override_font_sizes/font_size = 10
 text = "CRITICAL: 30s"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="HealthBar" type="TextureProgressBar" parent="BoatHUD" unique_id=1157328198]
-custom_minimum_size = Vector2(220, 30)
-offset_right = 2172.0
-offset_bottom = 724.0
-scale = Vector2(0.1, 0.1)
-value = 100.0
-texture_under = ExtResource("5_jdgnk")
-texture_progress = ExtResource("6_1ylil")
-texture_progress_offset = Vector2(92, 275)
-
-[node name="GameOverPanel" type="Control" parent="BoatHUD" unique_id=1904688120]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="GameOverBackground" type="TextureRect" parent="BoatHUD/GameOverPanel" unique_id=764125058]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("7_1ylil")
-expand_mode = 1
-
-[node name="GameOverButtons" type="Control" parent="BoatHUD/GameOverPanel" unique_id=2138649719]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -62.0
-offset_top = -72.0
-offset_right = 158.0
-offset_bottom = 33.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="RestartButton" type="Button" parent="BoatHUD/GameOverPanel/GameOverButtons" unique_id=869789454]
-custom_minimum_size = Vector2(260, 64)
-layout_mode = 0
-offset_left = 259.0
-offset_top = 248.0
-offset_right = 519.0
-offset_bottom = 312.0
-theme_override_colors/font_pressed_color = Color(1, 0.54901963, 0, 1)
-theme_override_colors/font_hover_color = Color(1, 0.84313726, 0, 1)
-theme_override_fonts/font = ExtResource("4_anwow")
-theme_override_font_sizes/font_size = 16
-text = "RESTART"
-
-[node name="MainMenuButton" type="Button" parent="BoatHUD/GameOverPanel/GameOverButtons" unique_id=762709688]
-custom_minimum_size = Vector2(260, 64)
-layout_mode = 0
-offset_left = 261.0
-offset_top = 333.0
-offset_right = 521.0
-offset_bottom = 397.0
-theme_override_colors/font_pressed_color = Color(1, 0.54901963, 0, 1)
-theme_override_colors/font_hover_color = Color(1, 0.84313726, 0, 1)
-theme_override_fonts/font = ExtResource("4_anwow")
-theme_override_font_sizes/font_size = 16
-text = "MAIN MENU"
