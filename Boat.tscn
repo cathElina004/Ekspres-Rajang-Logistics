@@ -26,7 +26,7 @@ script = ExtResource("1_viw7v")
 main_menu_scene_path = "uid://d1eyufn4yy40o"
 
 [node name="BoatSprite" type="Sprite2D" parent="." unique_id=986968971]
-scale = Vector2(2, 2)
+scale = Vector2(0.98, 0.98)
 texture = ExtResource("2_henu8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=352203304]

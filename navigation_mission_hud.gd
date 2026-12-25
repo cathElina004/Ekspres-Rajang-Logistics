@@ -7,9 +7,9 @@ signal level_completed(level_number: int)
 signal next_level_requested(level_number: int)
 
 const DEFAULT_MISSIONS: Array[Dictionary] = [
-	{"id": "longhouse_1", "destination": "Longhouse 1", "package": "Medicine"},
-	{"id": "longhouse_2", "destination": "Longhouse 2", "package": "Food"},
-	{"id": "longhouse_3", "destination": "Longhouse 3", "package": "Supplies"},
+	{"id": "longhouse_1", "destination": "Longhouse 1", "package": "Medicine", "map_position": Vector2(0.57, 0.72)},
+	{"id": "longhouse_2", "destination": "Longhouse 2", "package": "Food", "map_position": Vector2(0.68, 0.49)},
+	{"id": "longhouse_3", "destination": "Longhouse 3", "package": "Supplies", "map_position": Vector2(0.89, 0.34)},
 ]
 const LEVEL_NAMES: Dictionary = {1: "LOW WATER", 2: "HIGH WATER", 3: "STORM"}
 
@@ -25,7 +25,7 @@ var completion_pending: bool = false
 @onready var hearts_label: Label = $Overlay/TopBar/HeartsLabel
 @onready var fuel_bar: ProgressBar = $Overlay/TopBar/FuelBar
 @onready var progress_label: Label = $Overlay/TopBar/ProgressLabel
-@onready var level_label: Label = $Overlay/TopBar/LevelLabel
+@onready var level_selector: OptionButton = $Overlay/TopBar/LevelSelector
 @onready var mission_panel: Panel = $Overlay/MissionPanel
 @onready var route_map_modal: Control = $Overlay/RouteMapModal
 @onready var mini_map: Control = $Overlay/MiniMapPanel/RiverMapRect
@@ -40,6 +40,10 @@ var completion_pending: bool = false
 
 
 func _ready() -> void:
+	level_selector.add_item("LEVEL 1 — LOW WATER", 1)
+	level_selector.add_item("LEVEL 2 — HIGH WATER", 2)
+	level_selector.add_item("LEVEL 3 — STORM", 3)
+	level_selector.item_selected.connect(_on_level_selected)
 	completion_panel.hide()
 	_refresh_display()
 	_emit_active_destination()
@@ -94,6 +98,11 @@ func bind_boat_tracking(boat: Node2D, world_bounds: Rect2) -> void:
 	tracked_world_bounds = world_bounds
 
 
+func set_world_map(layer: TileMapLayer) -> void:
+	mini_map.set_world_map(layer)
+	big_map.set_world_map(layer)
+
+
 func set_hearts(current: int, maximum: int = 3) -> void:
 	var safe_maximum := maxi(maximum, 0)
 	var safe_current := clampi(current, 0, safe_maximum)
@@ -118,7 +127,7 @@ func complete_delivery(destination_id: String) -> bool:
 	if active_index >= missions.size():
 		completion_pending = true
 		if current_level < 3:
-			completion_label.text = "LEVEL %d COMPLETE!\nNext: LEVEL %d" % [current_level, current_level + 1]
+			completion_label.text = "CONGRATULATIONS!\nENTERING LEVEL %d" % (current_level + 1)
 		else:
 			completion_label.text = "ALL LEVELS COMPLETE!\nGreat work, captain!"
 		completion_panel.show()
@@ -145,9 +154,24 @@ func set_boat_map_position(normalized_position: Vector2) -> void:
 	big_map.set_boat_position(normalized_position)
 
 
+func world_position_to_route(normalized_position: Vector2) -> Vector2:
+	return mini_map.world_position_to_route(normalized_position)
+
+
+func set_world_anchors(world_positions: PackedVector2Array, map_positions: PackedVector2Array) -> void:
+	mini_map.set_world_anchors(world_positions, map_positions)
+	big_map.set_world_anchors(world_positions, map_positions)
+
+
 func _request_next_level() -> void:
 	if is_inside_tree() and current_level < 3:
 		next_level_requested.emit(current_level + 1)
+
+
+func _on_level_selected(index: int) -> void:
+	var selected_level := level_selector.get_item_id(index)
+	if selected_level != current_level:
+		next_level_requested.emit(selected_level)
 
 
 func _apply_mission_map_positions() -> void:
@@ -160,8 +184,7 @@ func _apply_mission_map_positions() -> void:
 
 
 func _refresh_display() -> void:
-	var level_name: String = str(level_names.get(current_level, "LOW WATER"))
-	level_label.text = "LEVEL %d — %s" % [current_level, level_name]
+	level_selector.select(current_level - 1)
 	var completed: int = mini(active_index, missions.size())
 	progress_label.text = "DELIVERIES  %d/%d" % [completed, missions.size()]
 	for index in range(task_checks.size()):

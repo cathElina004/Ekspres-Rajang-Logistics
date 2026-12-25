@@ -217,22 +217,19 @@ func _get_active_river_map() -> TileMapLayer:
 
 
 func _boat_fits_in_river(test_position: Vector2) -> bool:
-	var offsets: Array[Vector2] = [
-		Vector2.ZERO,
-		Vector2(-7, -15), Vector2(7, -15),
-		Vector2(-7, 15), Vector2(7, 15),
-	]
-	for offset in offsets:
-		if not _is_water_at(test_position + offset.rotated(rotation)):
-			return false
-	return true
+	# On narrow rivers, checking the whole boat footprint falsely blocks turns
+	# when the sprite edges overlap the bank. Keep the boat center on the river.
+	return _is_water_at(test_position)
 
 
 func _is_water_at(world_position: Vector2) -> bool:
+	if _is_building_at(world_position):
+		return false
 	var layer := _get_active_river_map()
 	if layer == null or layer.tile_set == null:
-		return true
-	var cell := layer.local_to_map(layer.to_local(world_position))
+		return false
+	var map_position := layer.to_local(world_position)
+	var cell := layer.local_to_map(map_position)
 	var source_id := layer.get_cell_source_id(cell)
 	if source_id < 0:
 		return false
@@ -246,11 +243,43 @@ func _is_water_at(world_position: Vector2) -> bool:
 			return false
 		river_texture_cache[source_id] = image
 	var region := source.get_tile_texture_region(layer.get_cell_atlas_coords(cell))
-	var center := region.position + region.size / 2
-	var color := image.get_pixel(center.x, center.y)
-	# The water is blue and the bank is brown; only green land is blocked.
-	var is_green_land := color.a > 0.5 and color.g > 0.25 and color.g > color.r * 1.05 and color.g > color.b * 1.2
-	return not is_green_land
+	var tile_center := layer.map_to_local(cell)
+	var tile_origin := map_position - tile_center + Vector2(layer.tile_set.tile_size) * 0.5
+	var tile_pixel := Vector2i(floori(tile_origin.x), floori(tile_origin.y))
+	var pixel := region.position + tile_pixel
+	var water_samples := 0
+	for y_offset in range(-2, 3, 2):
+		for x_offset in range(-2, 3, 2):
+			var px := clampi(pixel.x + x_offset, region.position.x, region.end.x - 1)
+			var py := clampi(pixel.y + y_offset, region.position.y, region.end.y - 1)
+			var color := image.get_pixel(px, py)
+			# Recognize the river's blue/cyan water first, including its lighter shallows.
+			# Grass and sandy banks do not have a blue-dominant color.
+			var is_blue_water := color.a > 0.5 and color.b > 0.25 and color.b > color.r * 1.08 and color.b > color.g * 0.90
+			if is_blue_water:
+				water_samples += 1
+	# Require several nearby water pixels; this keeps land blocked while accepting pale blue shallows.
+	return water_samples >= 2
+
+
+func _is_building_at(world_position: Vector2) -> bool:
+	var world := get_parent()
+	if world == null:
+		return false
+	var buildings := world.get_node_or_null("Buildings")
+	if buildings == null:
+		return false
+
+	var pending: Array[Node] = [buildings]
+	while not pending.is_empty():
+		var current: Node = pending.pop_back()
+		if current is Sprite2D:
+			var sprite := current as Sprite2D
+			if sprite.is_visible_in_tree() and sprite.get_rect().has_point(sprite.to_local(world_position)):
+				return true
+		for child in current.get_children():
+			pending.append(child)
+	return false
 
 func get_current_forward_speed() -> float:
 	match current_condition:

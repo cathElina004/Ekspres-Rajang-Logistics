@@ -34,8 +34,8 @@ position_smoothing_enabled = true
 
 [node name="WaterSplash" type="AnimatedSprite2D" parent="." unique_id=718646924]
 z_index = 1
-position = Vector2(0, 23)
-scale = Vector2(0.25, 2.0749998)
+position = Vector2(0.50000095, 28.187498)
+scale = Vector2(0.24107143, 2.41875)
 sprite_frames = ExtResource("4_wake")
 animation = &"wake"
 

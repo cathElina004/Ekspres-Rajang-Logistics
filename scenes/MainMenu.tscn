@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://d1eyufn4yy40o"]
+
+[ext_resource type="Script" uid="uid://b0bb7nu08p4x7" path="res://main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://bu3od60q3e6ef" path="res://assets/ui/main_menu_cover.png" id="2_cover"]
+[ext_resource type="FontFile" uid="uid://1aevkj0yphak" path="res://assets/ui/sprout_pixel_font.ttf" id="3_pixel_font"]
+
+[sub_resource type="StyleBoxFlat" id="StartButtonStyle"]
+bg_color = Color(0.28, 0.72, 0.34, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.08, 0.11, 0.16, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StoryPanelStyle"]
+bg_color = Color(0.96, 0.84, 0.63, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.08, 0.11, 0.16, 1)
+
+[node name="MainMenu" type="Control" unique_id=2080218259]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Cover" type="TextureRect" parent="." unique_id=1301635349]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_cover")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StartGameButton" type="Button" parent="." unique_id=187414696]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 211.0
+offset_right = 426.0
+offset_bottom = 253.0
+theme_override_colors/font_color = Color(0.05, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StartButtonStyle")
+theme_override_styles/hover = SubResource("StartButtonStyle")
+text = "START GAME"
+
+[node name="StoryButton" type="Button" parent="." unique_id=489112335]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 261.0
+offset_right = 426.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(0.05, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StartButtonStyle")
+theme_override_styles/hover = SubResource("StartButtonStyle")
+text = "STORY"
+
+[node name="StoryDimmer" type="ColorRect" parent="." unique_id=1215859973]
+visible = false
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.78)
+
+[node name="StoryPanel" type="Panel" parent="." unique_id=1910438717]
+visible = false
+z_index = 11
+layout_mode = 0
+offset_left = 74.0
+offset_top = 76.0
+offset_right = 566.0
+offset_bottom = 284.0
+theme_override_styles/panel = SubResource("StoryPanelStyle")
+
+[node name="StoryTitle" type="Label" parent="StoryPanel" unique_id=671056909]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 17.0
+offset_right = 468.0
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0.05, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 20
+text = "A VOYAGE ON THE RAJANG"
+horizontal_alignment = 1
+
+[node name="StoryText" type="Label" parent="StoryPanel" unique_id=837867444]
+custom_minimum_size = Vector2(428, 82)
+layout_mode = 0
+offset_left = 32.0
+offset_top = 63.0
+offset_right = 460.0
+offset_bottom = 145.0
+theme_override_colors/font_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 13
+text = "Carry medicine, food and supplies from Sibu to three longhouses. Navigate the river, watch your boat and complete every delivery."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StoryBackButton" type="Button" parent="StoryPanel" unique_id=1517630180]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 158.0
+offset_right = 328.0
+offset_bottom = 191.0
+theme_override_colors/font_color = Color(0.05, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StartButtonStyle")
+text = "BACK"
+
+[connection signal="pressed" from="StartGameButton" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="StoryButton" to="." method="_on_story_pressed"]
+[connection signal="pressed" from="StoryPanel/StoryBackButton" to="." method="_on_story_back_pressed"]

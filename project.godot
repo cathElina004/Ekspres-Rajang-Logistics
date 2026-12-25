@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ekspres Rajang Logistics"
-run/main_scene="res://MainMenu.tscn"
+run/main_scene="uid://d1eyufn4yy40o"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

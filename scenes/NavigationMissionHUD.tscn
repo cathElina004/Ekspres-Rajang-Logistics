@@ -59,10 +59,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_dark")
 
 [node name="HeartsLabel" type="Label" parent="Overlay/TopBar" unique_id=1501498245]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 3.0
-offset_right = 82.0
-offset_bottom = 35.0
+offset_left = 31.0
+offset_top = 4.0
+offset_right = 80.0
+offset_bottom = 36.0
 theme_override_colors/font_color = Color(1, 0.28, 0.35, 1)
 theme_override_font_sizes/font_size = 19
 text = "♥ ♥ ♥"
@@ -70,15 +70,16 @@ vertical_alignment = 1
 
 [node name="FuelIcon" type="TextureRect" parent="Overlay/TopBar" unique_id=178015429]
 layout_mode = 0
-offset_left = 109.0
-offset_right = 141.0
-offset_bottom = 32.0
+offset_left = 88.0
+offset_top = 4.0
+offset_right = 120.0
+offset_bottom = 36.0
 texture = ExtResource("3_fuel")
 stretch_mode = 5
 
 [node name="FuelBar" type="ProgressBar" parent="Overlay/TopBar" unique_id=1257491539]
 layout_mode = 0
-offset_left = 148.0
+offset_left = 123.0
 offset_top = 10.0
 offset_right = 240.0
 offset_bottom = 28.0
@@ -108,16 +109,14 @@ offset_bottom = 33.0
 theme_override_font_sizes/font_size = 10
 text = "TASKS"
 
-[node name="LevelLabel" type="Label" parent="Overlay/TopBar" unique_id=1763682381]
+[node name="LevelSelector" type="OptionButton" parent="Overlay/TopBar" unique_id=1763682381]
 layout_mode = 0
 offset_left = 416.0
 offset_top = 4.0
 offset_right = 632.0
-offset_bottom = 41.0
+offset_bottom = 33.0
 theme_override_colors/font_color = Color(1, 0.88, 0.47, 1)
 theme_override_font_sizes/font_size = 10
-text = "LEVEL 1 — LOW WATER"
-vertical_alignment = 1
 
 [node name="MiniMapPanel" type="Panel" parent="Overlay" unique_id=177627099]
 layout_mode = 0
@@ -184,7 +183,7 @@ text = "Longhouse 3 — Supplies"
 layout_mode = 0
 offset_left = 10.0
 offset_top = 45.0
-offset_right = 240.0
+offset_right = 279.0
 offset_bottom = 77.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_cream")
 
@@ -192,7 +191,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_cream")
 layout_mode = 0
 offset_left = 8.0
 offset_top = 3.0
-offset_right = 222.0
+offset_right = 266.0
 offset_bottom = 29.0
 theme_override_colors/font_color = Color(0.16, 0.1, 0.18, 1)
 theme_override_font_sizes/font_size = 13
