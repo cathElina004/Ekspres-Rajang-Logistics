@@ -8,15 +8,7 @@ var destination_positions: Dictionary = {
 	"longhouse_3": Vector2(0.89, 0.34),
 }
 const DESTINATION_IDS: Array[String] = ["longhouse_1", "longhouse_2", "longhouse_3"]
-
-var boat_position: Vector2 = Vector2(0.12, 0.82)
-var supply_position: Vector2 = Vector2(0.28, 0.80)
-var active_destination_id: String = "longhouse_1"
-var delivered_ids: Array[String] = []
-var world_anchor_positions := PackedVector2Array()
-var map_anchor_positions := PackedVector2Array()
-var route_points_normalized := PackedVector2Array([
-	# Level 1 hand-drawn layout: boat and supply on the left, then L1, L2, and L3.
+var default_route_points: PackedVector2Array = PackedVector2Array([
 	Vector2(0.00, 0.82), Vector2(0.17, 0.82), Vector2(0.25, 0.81),
 	Vector2(0.29, 0.77), Vector2(0.29, 0.69), Vector2(0.36, 0.68),
 	Vector2(0.42, 0.70), Vector2(0.48, 0.74), Vector2(0.53, 0.78),
@@ -26,6 +18,14 @@ var route_points_normalized := PackedVector2Array([
 	Vector2(0.84, 0.43), Vector2(0.86, 0.38), Vector2(0.89, 0.34),
 	Vector2(0.96, 0.35), Vector2(1.00, 0.38),
 ])
+
+var boat_position: Vector2 = Vector2(0.12, 0.82)
+var supply_position: Vector2 = Vector2(0.28, 0.80)
+var active_destination_id: String = "longhouse_1"
+var delivered_ids: Array[String] = []
+var world_anchor_positions := PackedVector2Array()
+var map_anchor_positions := PackedVector2Array()
+var route_points_normalized: PackedVector2Array = default_route_points.duplicate()
 
 
 func set_world_map(_layer: TileMapLayer) -> void:
@@ -43,6 +43,7 @@ func set_world_anchors(world_positions: PackedVector2Array, map_positions: Packe
 		return
 	world_anchor_positions = world_positions.duplicate()
 	map_anchor_positions = map_positions.duplicate()
+	supply_position = map_positions[0]
 	queue_redraw()
 
 
@@ -84,7 +85,9 @@ func set_destination_positions(positions: Dictionary) -> void:
 func set_route_points(points: PackedVector2Array) -> void:
 	if points.size() >= 2:
 		route_points_normalized = points.duplicate()
-		queue_redraw()
+	else:
+		route_points_normalized = default_route_points.duplicate()
+	queue_redraw()
 
 
 func _draw() -> void:
@@ -142,10 +145,18 @@ func _draw() -> void:
 
 
 func _map_point(normalized_point: Vector2, map_rect: Rect2) -> Vector2:
-	# The sketch's river spans y=0.34..0.82. Scale that useful map area to nearly
-	# the full panel while leaving a small border for the riverbanks and markers.
-	var x := 0.04 + normalized_point.x * 0.92
-	var y := 0.06 + ((normalized_point.y - 0.34) / 0.48) * 0.88
+	# Fit each level's hand-drawn river bounds to the panel, leaving space for banks.
+	var minimum := route_points_normalized[0]
+	var maximum := route_points_normalized[0]
+	for route_point in route_points_normalized:
+		minimum.x = minf(minimum.x, route_point.x)
+		minimum.y = minf(minimum.y, route_point.y)
+		maximum.x = maxf(maximum.x, route_point.x)
+		maximum.y = maxf(maximum.y, route_point.y)
+	var x_span := maxf(maximum.x - minimum.x, 0.001)
+	var y_span := maxf(maximum.y - minimum.y, 0.001)
+	var x := 0.04 + ((normalized_point.x - minimum.x) / x_span) * 0.92
+	var y := 0.06 + ((normalized_point.y - minimum.y) / y_span) * 0.88
 	return map_rect.position + Vector2(x * map_rect.size.x, y * map_rect.size.y)
 
 

@@ -3,18 +3,37 @@ extends Control
 @export var delivery_radius: float = 150.0
 
 const LEVEL_SETTINGS: Dictionary = {
-	1: {"map": "Level1", "plants": "PLevel1", "npcs": "NLevel1", "buildings": "BLevel1", "title": "LOW WATER"},
-	2: {"map": "LevelTwo", "plants": "PLevel2", "npcs": "NLevel2", "buildings": "BLevel2", "title": "HIGH WATER"},
+	1: {
+		"map": "Level1", "plants": "PLevel1", "npcs": "NLevel1", "buildings": "BLevel1", "title": "LOW WATER",
+		"supply_path": NodePath("Buildings/BLevel1/Supply house （Level 1）"),
+		"supply_map_position": Vector2(0.28, 0.80),
+	},
+	2: {
+		"map": "LevelTwo", "plants": "PLevel2", "npcs": "NLevel2", "buildings": "BLevel2", "title": "HIGH WATER",
+		"supply_path": NodePath("Buildings/BLevel2/Supply house (Level 2)"),
+		"supply_map_position": Vector2(0.06, 0.10),
+	},
 	3: {"map": "LevelThree", "plants": "Plevel3", "npcs": "NLevel3", "buildings": "BLevel3", "title": "STORM"},
 }
+
+var level_2_route_points: PackedVector2Array = PackedVector2Array([
+	Vector2(0.04, 0.10), Vector2(0.08, 0.18), Vector2(0.09, 0.28),
+	Vector2(0.15, 0.35), Vector2(0.22, 0.43), Vector2(0.29, 0.53),
+	Vector2(0.36, 0.62), Vector2(0.43, 0.61), Vector2(0.50, 0.57),
+	Vector2(0.57, 0.55), Vector2(0.64, 0.59), Vector2(0.71, 0.64),
+	Vector2(0.77, 0.73), Vector2(0.84, 0.83), Vector2(0.93, 0.90),
+])
 
 const DEFAULT_MISSIONS: Array[Dictionary] = [
 	{"id": "longhouse_1", "destination": "Sarikei", "package": "Medicine", "map_position": Vector2(0.57, 0.72), "world_node_path": NodePath("Buildings/BLevel1/Longhouse 1（Level 1）")},
 	{"id": "longhouse_2", "destination": "Bintangor", "package": "Food", "map_position": Vector2(0.68, 0.49), "world_node_path": NodePath("Buildings/BLevel1/Longhouse 2（Level 1）")},
 	{"id": "longhouse_3", "destination": "Sibu", "package": "Supplies", "map_position": Vector2(0.89, 0.34), "world_node_path": NodePath("Buildings/BLevel1/StiltHouse/Longhouse 3（Level 1）")},
 ]
-
-const SUPPLY_HOUSE_PATH: NodePath = NodePath("Buildings/BLevel1/Supply house （Level 1）")
+const LEVEL_2_MISSIONS: Array[Dictionary] = [
+	{"id": "longhouse_1", "destination": "KANNOWIT", "package": "Medicine", "map_position": Vector2(0.36, 0.62), "world_node_path": NodePath("Buildings/BLevel2/Longhouse 1（Level 2）")},
+	{"id": "longhouse_2", "destination": "SONG 1", "package": "Food", "map_position": Vector2(0.57, 0.55), "world_node_path": NodePath("Buildings/BLevel2/Longhouse 2（Level 2）")},
+	{"id": "longhouse_3", "destination": "SONG 2", "package": "Supplies", "map_position": Vector2(0.84, 0.83), "world_node_path": NodePath("Buildings/BLevel2/Longhouse 3 (Level 2)")},
+]
 
 @onready var player_boat: CharacterBody2D = $PlayerBoat
 @onready var mission_hud = $NavigationMissionHUD
@@ -22,13 +41,15 @@ const SUPPLY_HOUSE_PATH: NodePath = NodePath("Buildings/BLevel1/Supply house （
 var current_level: int = 1
 var missions_by_level: Dictionary = {
 	1: DEFAULT_MISSIONS.duplicate(true),
-	2: DEFAULT_MISSIONS.duplicate(true),
+	2: LEVEL_2_MISSIONS.duplicate(true),
 	3: DEFAULT_MISSIONS.duplicate(true),
 }
 
 
 func _ready() -> void:
+	current_level = clampi(GameSession.selected_level, 1, 3)
 	_set_active_level(current_level)
+	_place_boat_at_supply(current_level)
 	mission_hud.next_level_requested.connect(_on_next_level_requested)
 	mission_hud.refuel_requested.connect(_on_refuel_requested)
 	_bind_boat_and_hud()
@@ -79,10 +100,13 @@ func _bind_boat_and_hud() -> void:
 	var level_missions := get_missions_for_level(current_level)
 	var world_anchors := PackedVector2Array()
 	var map_anchors := PackedVector2Array()
-	var supply_house := get_node_or_null(SUPPLY_HOUSE_PATH) as Node2D
+	var setting: Dictionary = LEVEL_SETTINGS[current_level]
+	var supply_path: NodePath = setting.get("supply_path", NodePath())
+	var supply_house := get_node_or_null(supply_path) as Node2D
 	if supply_house != null:
 		world_anchors.append(_world_position_to_normalized(supply_house.global_position, world_bounds))
-		map_anchors.append(Vector2(0.28, 0.80))
+		var supply_map_position: Vector2 = setting.get("supply_map_position", Vector2(0.28, 0.80))
+		map_anchors.append(supply_map_position)
 	for mission in level_missions:
 		if not mission.has("world_node_path") or world_bounds.size.x <= 0.0 or world_bounds.size.y <= 0.0:
 			continue
@@ -92,10 +116,12 @@ func _bind_boat_and_hud() -> void:
 		world_anchors.append(_world_position_to_normalized(destination.global_position, world_bounds))
 		map_anchors.append(mission["map_position"])
 	mission_hud.set_world_anchors(world_anchors, map_anchors)
+	var route_points: PackedVector2Array = level_2_route_points if current_level == 2 else PackedVector2Array()
 	mission_hud.set_level_data(
 		current_level,
 		str(LEVEL_SETTINGS[current_level]["title"]),
-		level_missions
+		level_missions,
+		route_points
 	)
 	if player_boat.has_signal("fuel_changed"):
 		mission_hud.set_fuel_percent(float(player_boat.get("current_fuel")) / maxf(float(player_boat.get("max_fuel")), 1.0) * 100.0)
@@ -135,8 +161,23 @@ func _on_next_level_requested(level_number: int) -> void:
 	if level_number < 1 or level_number > 3:
 		return
 	current_level = level_number
+	GameSession.selected_level = level_number
 	_set_active_level(current_level)
+	_place_boat_at_supply(current_level)
 	_bind_boat_and_hud()
+
+
+func _place_boat_at_supply(level_number: int) -> void:
+	var setting: Dictionary = LEVEL_SETTINGS[level_number]
+	if not setting.has("supply_path"):
+		return
+	var supply_path: NodePath = setting["supply_path"]
+	var supply_house := get_node_or_null(supply_path) as Node2D
+	if supply_house != null:
+		player_boat.global_position = supply_house.global_position + Vector2(-159.0, 20.0)
+		player_boat.rotation = 0.0
+		player_boat.velocity = Vector2.ZERO
+		player_boat.set("current_speed", 0.0)
 
 
 func _set_active_level(level_number: int) -> void:

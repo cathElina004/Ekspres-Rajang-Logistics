@@ -91,9 +91,8 @@ func set_level(level_number: int, level_missions: Array[Dictionary] = []) -> voi
 func set_level_data(level_number: int, level_name: String, level_missions: Array[Dictionary], route_points: PackedVector2Array = PackedVector2Array()) -> void:
 	level_names[level_number] = level_name
 	set_level(level_number, level_missions)
-	if route_points.size() >= 2:
-		mini_map.set_route_points(route_points)
-		big_map.set_route_points(route_points)
+	mini_map.set_route_points(route_points)
+	big_map.set_route_points(route_points)
 
 
 func bind_boat_tracking(boat: Node2D, world_bounds: Rect2) -> void:

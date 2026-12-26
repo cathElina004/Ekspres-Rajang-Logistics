@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://cyaf3jv1s2n7a"]
+
+[ext_resource type="Script" path="res://level_select.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bu3od60q3e6ef" path="res://assets/ui/main_menu_cover.png" id="2_cover"]
+[ext_resource type="FontFile" uid="uid://1aevkj0yphak" path="res://assets/ui/sprout_pixel_font.ttf" id="3_pixel_font"]
+
+[sub_resource type="StyleBoxFlat" id="LevelCardStyle"]
+bg_color = Color(0.16, 0.34, 0.28, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.98, 0.82, 0.55, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="LevelCardHover"]
+bg_color = Color(0.23, 0.47, 0.37, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.91, 0.67, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="BackButtonStyle"]
+bg_color = Color(0.28, 0.72, 0.34, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.08, 0.11, 0.16, 1)
+
+[node name="LevelSelectScreen" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Cover" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_cover")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.035, 0.07, 0.58)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 34.0
+offset_right = 545.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(1, 0.9, 0.69, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 22
+text = "SELECT LEVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level1Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 105.0
+offset_right = 216.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("LevelCardStyle")
+theme_override_styles/hover = SubResource("LevelCardHover")
+text = "LEVEL ONE"
+autowrap_mode = 2
+
+[node name="Level2Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 105.0
+offset_right = 415.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("LevelCardStyle")
+theme_override_styles/hover = SubResource("LevelCardHover")
+text = "LEVEL TWO"
+autowrap_mode = 2
+
+[node name="Level3Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 105.0
+offset_right = 614.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(1, 0.92, 0.75, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("LevelCardStyle")
+theme_override_styles/hover = SubResource("LevelCardHover")
+text = "LEVEL THREE"
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 298.0
+offset_right = 394.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0.05, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("3_pixel_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("BackButtonStyle")
+theme_override_styles/hover = SubResource("BackButtonStyle")
+text = "BACK"
+
+[connection signal="pressed" from="Level1Button" to="." method="_on_level_1_pressed"]
+[connection signal="pressed" from="Level2Button" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="Level3Button" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_pressed"]
