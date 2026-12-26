@@ -13,7 +13,13 @@ const LEVEL_SETTINGS: Dictionary = {
 		"supply_path": NodePath("Buildings/BLevel2/Supply house (Level 2)"),
 		"supply_map_position": Vector2(0.06, 0.10),
 	},
-	3: {"map": "LevelThree", "plants": "Plevel3", "npcs": "NLevel3", "buildings": "BLevel3", "title": "STORM"},
+	3: {
+		"map": "LevelThree", "plants": "Plevel3", "npcs": "NLevel3", "buildings": "BLevel3", "title": "STORM",
+		"supply_path": NodePath("Buildings/BLevel3/Supply house (Level 3)"),
+		"supply_map_position": Vector2(0.07, 0.88),
+		"spawn_offset": Vector2(0.0, 90.0),
+		"spawn_rotation": PI / 2.0,
+	},
 }
 
 var level_2_route_points: PackedVector2Array = PackedVector2Array([
@@ -22,6 +28,15 @@ var level_2_route_points: PackedVector2Array = PackedVector2Array([
 	Vector2(0.36, 0.62), Vector2(0.43, 0.61), Vector2(0.50, 0.57),
 	Vector2(0.57, 0.55), Vector2(0.64, 0.59), Vector2(0.71, 0.64),
 	Vector2(0.77, 0.73), Vector2(0.84, 0.83), Vector2(0.93, 0.90),
+])
+
+var level_3_route_points: PackedVector2Array = PackedVector2Array([
+	Vector2(0.04, 0.88), Vector2(0.14, 0.91), Vector2(0.27, 0.89),
+	Vector2(0.36, 0.94), Vector2(0.45, 0.88), Vector2(0.45, 0.77),
+	Vector2(0.42, 0.68), Vector2(0.48, 0.61), Vector2(0.57, 0.62),
+	Vector2(0.64, 0.55), Vector2(0.70, 0.47), Vector2(0.67, 0.39),
+	Vector2(0.72, 0.31), Vector2(0.80, 0.25), Vector2(0.88, 0.19),
+	Vector2(0.91, 0.12), Vector2(0.96, 0.08),
 ])
 
 const DEFAULT_MISSIONS: Array[Dictionary] = [
@@ -34,6 +49,11 @@ const LEVEL_2_MISSIONS: Array[Dictionary] = [
 	{"id": "longhouse_2", "destination": "SONG 1", "package": "Food", "map_position": Vector2(0.57, 0.55), "world_node_path": NodePath("Buildings/BLevel2/Longhouse 2（Level 2）")},
 	{"id": "longhouse_3", "destination": "SONG 2", "package": "Supplies", "map_position": Vector2(0.84, 0.83), "world_node_path": NodePath("Buildings/BLevel2/Longhouse 3 (Level 2)")},
 ]
+const LEVEL_3_MISSIONS: Array[Dictionary] = [
+	{"id": "longhouse_1", "destination": "KAPIT", "package": "Medicine", "map_position": Vector2(0.39, 0.91), "world_node_path": NodePath("Buildings/BLevel3/Longhouse 1（Level 3）")},
+	{"id": "longhouse_2", "destination": "JERAM PELAGUS", "package": "Food", "map_position": Vector2(0.65, 0.55), "world_node_path": NodePath("Buildings/BLevel3/Longhouse 2（Level 3）")},
+	{"id": "longhouse_3", "destination": "BELAGA", "package": "Supplies", "map_position": Vector2(0.91, 0.13), "world_node_path": NodePath("Buildings/BLevel3/Longhouse 3（Level 3）")},
+]
 
 @onready var player_boat: CharacterBody2D = $PlayerBoat
 @onready var mission_hud = $NavigationMissionHUD
@@ -42,7 +62,7 @@ var current_level: int = 1
 var missions_by_level: Dictionary = {
 	1: DEFAULT_MISSIONS.duplicate(true),
 	2: LEVEL_2_MISSIONS.duplicate(true),
-	3: DEFAULT_MISSIONS.duplicate(true),
+	3: LEVEL_3_MISSIONS.duplicate(true),
 }
 
 
@@ -116,7 +136,11 @@ func _bind_boat_and_hud() -> void:
 		world_anchors.append(_world_position_to_normalized(destination.global_position, world_bounds))
 		map_anchors.append(mission["map_position"])
 	mission_hud.set_world_anchors(world_anchors, map_anchors)
-	var route_points: PackedVector2Array = level_2_route_points if current_level == 2 else PackedVector2Array()
+	var route_points := PackedVector2Array()
+	if current_level == 2:
+		route_points = level_2_route_points
+	elif current_level == 3:
+		route_points = level_3_route_points
 	mission_hud.set_level_data(
 		current_level,
 		str(LEVEL_SETTINGS[current_level]["title"]),
@@ -174,8 +198,26 @@ func _place_boat_at_supply(level_number: int) -> void:
 	var supply_path: NodePath = setting["supply_path"]
 	var supply_house := get_node_or_null(supply_path) as Node2D
 	if supply_house != null:
-		player_boat.global_position = supply_house.global_position + Vector2(-159.0, 20.0)
-		player_boat.rotation = 0.0
+		var spawn_offset: Vector2 = setting.get("spawn_offset", Vector2(-159.0, 20.0))
+		var spawn_position := supply_house.global_position + spawn_offset
+		var verify_river_spawn := level_number == 3 and player_boat.has_method("is_navigable_position")
+		if verify_river_spawn and not bool(player_boat.call("is_navigable_position", spawn_position)):
+			var found_water := false
+			for radius in range(16, 145, 16):
+				for direction_index in range(16):
+					var angle := TAU * float(direction_index) / 16.0
+					var candidate := spawn_position + Vector2.from_angle(angle) * float(radius)
+					if bool(player_boat.call("is_navigable_position", candidate)):
+						spawn_position = candidate
+						found_water = true
+						break
+				if found_water:
+					break
+		if not verify_river_spawn or bool(player_boat.call("is_navigable_position", spawn_position)):
+			player_boat.global_position = spawn_position
+		else:
+			push_warning("No nearby river tile found beside the Level 3 supply house; boat spawn was not moved.")
+		player_boat.rotation = float(setting.get("spawn_rotation", 0.0))
 		player_boat.velocity = Vector2.ZERO
 		player_boat.set("current_speed", 0.0)
 

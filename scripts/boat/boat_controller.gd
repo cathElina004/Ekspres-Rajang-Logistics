@@ -221,6 +221,10 @@ func _boat_fits_in_river(test_position: Vector2) -> bool:
 	return _is_water_at(test_position)
 
 
+func is_navigable_position(test_position: Vector2) -> bool:
+	return _is_water_at(test_position)
+
+
 func _is_water_at(world_position: Vector2) -> bool:
 	if _is_building_at(world_position):
 		return false
