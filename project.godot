@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameSession="*res://GameSession.gd"
+AudioManager="*uid://dg7wwhlob35v8"
 
 [display]
 
@@ -65,3 +66,4 @@ boat_uturn={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
