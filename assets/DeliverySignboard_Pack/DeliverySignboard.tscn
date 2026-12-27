@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://duvoler0m2abo"]
+
+[ext_resource type="Script" uid="uid://m2epifji57d" path="res://assets/DeliverySignboard_Pack/DeliverySignboard.gd" id="1_script"]
+
+[node name="DeliverySignboard" type="Node2D" unique_id=1224745919]
+z_index = 10
+texture_filter = 1
+position = Vector2(0, -100)
+script = ExtResource("1_script")
+
+[node name="SignSprite" type="Sprite2D" parent="." unique_id=1803740248]
+
+[node name="CargoLabel" type="Label" parent="." unique_id=306064954]
+offset_left = -12.0
+offset_right = 38.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.207843, 0.129412, 0.086275, 1)
+theme_override_font_sizes/font_size = 10
+text = "MEDICINE"
+horizontal_alignment = 1
+vertical_alignment = 1

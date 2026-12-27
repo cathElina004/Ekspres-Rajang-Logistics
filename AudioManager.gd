@@ -1,0 +1,79 @@
+
+extends Node
+
+const AUDIO_DIR := "res://assets/audio/"
+
+var music_player: AudioStreamPlayer
+var sfx_player: AudioStreamPlayer
+var boat_player: AudioStreamPlayer
+var water_player: AudioStreamPlayer
+
+
+func _ready() -> void:
+	music_player = create_player()
+	sfx_player = create_player()
+	boat_player = create_player()
+	water_player = create_player()
+
+
+func create_player() -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	add_child(player)
+	return player
+
+
+func play_sfx(file_name: String) -> void:
+	var path := AUDIO_DIR + file_name
+	if not ResourceLoader.exists(path):
+		push_warning("Audio not found: " + path)
+		return
+
+	sfx_player.stream = load(path)
+	sfx_player.play()
+
+
+func play_bgm(file_name: String) -> void:
+	var path := AUDIO_DIR + file_name
+	if not ResourceLoader.exists(path):
+		push_warning("Audio not found: " + path)
+		return
+
+	var stream = load(path)
+	if stream is AudioStreamMP3:
+		stream.loop = true
+
+	music_player.stream = stream
+	music_player.play()
+
+
+func stop_bgm() -> void:
+	music_player.stop()
+
+
+func set_boat_moving(moving: bool) -> void:
+	var file_name := "SFX_Boat_Engine.mp3" if moving else "SFX_Boat_Idle.mp3"
+	var path := AUDIO_DIR + file_name
+
+	if boat_player.stream == null or boat_player.stream.resource_path != path:
+		var stream = load(path)
+		if stream is AudioStreamMP3:
+			stream.loop = true
+		boat_player.stream = stream
+		boat_player.play()
+
+
+func play_boat_start() -> void:
+	play_sfx("SFX_Boat_Start.mp3")
+
+
+func play_boat_water() -> void:
+	var stream = load(AUDIO_DIR + "SFX_Boat_Water.mp3")
+	if stream is AudioStreamMP3:
+		stream.loop = true
+
+	water_player.stream = stream
+	water_player.play()
+
+
+func stop_boat_water() -> void:
+	water_player.stop()
