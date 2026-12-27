@@ -20,7 +20,6 @@ scale_3d_max = Vector3(0.05, 0.05, 0.05)
 
 [node name="Boat" type="CharacterBody2D" unique_id=1057695980]
 script = ExtResource("1_viw7v")
-main_menu_scene_path = "uid://d1eyufn4yy40o"
 
 [node name="BoatSprite" type="Sprite2D" parent="." unique_id=986968971]
 scale = Vector2(0.98, 0.98)
