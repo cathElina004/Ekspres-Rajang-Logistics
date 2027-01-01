@@ -7,6 +7,7 @@ signal all_deliveries_completed
 signal level_completed(level_number: int)
 signal next_level_requested(level_number: int)
 signal refuel_requested
+signal rules_requested
 
 const DEFAULT_MISSIONS: Array[Dictionary] = [
 	{"id": "longhouse_1", "destination": "Sarikei", "package": "Medicine", "map_position": Vector2(0.57, 0.72)},
@@ -28,10 +29,6 @@ var tracked_boat: Node2D
 var tracked_world_bounds: Rect2 = Rect2()
 var completion_pending: bool = false
 
-# LEVEL UNLOCK SYSTEM
-# Level 1 is unlocked at the beginning.
-var highest_unlocked_level: int = 1
-
 # Buttons shown only after all three levels are completed.
 var final_completion_actions: HBoxContainer
 var original_completion_panel_anchors: Vector4
@@ -44,14 +41,14 @@ var original_completion_label_offsets: Vector4
 @onready var hearts_label: Label = $Overlay/TopBar/HeartsLabel
 @onready var fuel_bar: ProgressBar = $Overlay/TopBar/FuelBar
 @onready var progress_label: Label = $Overlay/TopBar/ProgressLabel
-@onready var level_selector: OptionButton = $Overlay/TopBar/LevelSelector
+@onready var level_label: Label = $Overlay/LevelLabel
 @onready var mission_panel: Panel = $Overlay/MissionPanel
 @onready var route_map_modal: Control = $Overlay/RouteMapModal
 @onready var mini_map: Control = $Overlay/MiniMapPanel/RiverMapRect
 @onready var big_map: Control = $Overlay/RouteMapModal/MapFrame/BigMapRect
 @onready var completion_panel: Panel = $Overlay/LevelCompletePanel
 @onready var completion_label: Label = $Overlay/LevelCompletePanel/CompletionLabel
-@onready var refuel_button: Button = $Overlay/ActionButtons/RefuelButton
+@onready var refuel_button: Button = get_node_or_null("Overlay/ActionButtons/RefuelButton") as Button
 @onready var task_checks: Array[CheckBox] = [
 	$Overlay/MissionPanel/MissionList/Longhouse1Task,
 	$Overlay/MissionPanel/MissionList/Longhouse2Task,
@@ -60,15 +57,17 @@ var original_completion_label_offsets: Vector4
 
 
 func _ready() -> void:
-	level_selector.add_item("LEVEL 1 — LOW WATER", 1)
-	level_selector.add_item("LEVEL 2 — HIGH WATER", 2)
-	level_selector.add_item("LEVEL 3 — STORM", 3)
-
-	level_selector.item_selected.connect(_on_level_selected)
-	refuel_button.pressed.connect(_on_refuel_pressed)
-
-	# Apply level locks when the game starts.
-	_refresh_level_locks()
+	var rules_button := Button.new()
+	rules_button.text = "Rules / Hazards"
+	rules_button.custom_minimum_size = Vector2(190, 27)
+	rules_button.pressed.connect(func():
+		AudioManager.play_sfx("UI_Button_Click.mp3")
+		rules_requested.emit()
+	)
+	$Overlay/MissionPanel/MissionList.add_child(rules_button)
+	$Overlay/MissionPanel.offset_bottom = 226.0
+	if is_instance_valid(refuel_button):
+		refuel_button.pressed.connect(_on_refuel_pressed)
 	_store_original_completion_layout()
 	_setup_final_completion_buttons()
 
@@ -176,7 +175,8 @@ func set_health(current_health: float, maximum_health: float) -> void:
 
 func set_fuel_percent(percent: float) -> void:
 	fuel_bar.value = clampf(percent, 0.0, 100.0)
-	refuel_button.disabled = percent >= 100.0
+	if is_instance_valid(refuel_button):
+		refuel_button.disabled = percent >= 100.0
 
 
 func _on_refuel_pressed() -> void:
@@ -199,9 +199,7 @@ func complete_delivery(destination_id: String) -> bool:
 	if active_index >= missions.size():
 		completion_pending = true
 
-		if current_level < 3:
-			highest_unlocked_level = maxi(highest_unlocked_level, current_level + 1)
-			_refresh_level_locks()
+    GameSession.unlock_after_completion(current_level)
 
 		if current_level < 3:
 			completion_label.text = "CONGRATULATIONS!\nENTERING LEVEL %d" % (current_level + 1)
@@ -254,31 +252,6 @@ func reset_progress() -> void:
 # LEVEL UNLOCK SYSTEM
 # --------------------------------------------------
 
-func _refresh_level_locks() -> void:
-	var popup := level_selector.get_popup()
-
-	# Level 1 is always unlocked.
-	popup.set_item_disabled(0, false)
-
-	# Level 2 requires Level 1 completion.
-	popup.set_item_disabled(1, highest_unlocked_level < 2)
-
-	# Level 3 requires Level 2 completion.
-	popup.set_item_disabled(2, highest_unlocked_level < 3)
-
-
-func _on_level_selected(index: int) -> void:
-	var selected_level := level_selector.get_item_id(index)
-
-	# Prevent entering a locked level.
-	if selected_level > highest_unlocked_level:
-		level_selector.select(current_level - 1)
-		return
-
-	if selected_level != current_level:
-		next_level_requested.emit(selected_level)
-
-
 func _request_next_level() -> void:
 	if is_inside_tree() and current_level < 3:
 		next_level_requested.emit(current_level + 1)
@@ -321,7 +294,7 @@ func _apply_mission_map_positions() -> void:
 # --------------------------------------------------
 
 func _refresh_display() -> void:
-	level_selector.select(current_level - 1)
+	level_label.text = "LEVEL %d" % current_level
 
 	var completed: int = mini(active_index, missions.size())
 

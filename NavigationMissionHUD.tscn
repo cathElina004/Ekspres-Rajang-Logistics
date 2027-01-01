@@ -53,7 +53,7 @@ grow_vertical = 2
 
 [node name="TopBar" type="Panel" parent="Overlay" unique_id=1510558541]
 layout_mode = 0
-offset_right = 640.0
+offset_right = 438.0
 offset_bottom = 38.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dark")
 
@@ -91,9 +91,9 @@ show_percentage = false
 
 [node name="ProgressLabel" type="Label" parent="Overlay/TopBar" unique_id=1139804606]
 layout_mode = 0
-offset_left = 331.0
+offset_left = 255.0
 offset_top = 4.0
-offset_right = 420.0
+offset_right = 344.0
 offset_bottom = 32.0
 theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
 theme_override_font_sizes/font_size = 11
@@ -102,22 +102,22 @@ vertical_alignment = 1
 
 [node name="ToggleMissionBtn" type="Button" parent="Overlay/TopBar" unique_id=494058296]
 layout_mode = 0
-offset_left = 423.0
+offset_left = 355.0
 offset_top = 6.0
-offset_right = 489.0
+offset_right = 421.0
 offset_bottom = 34.0
 theme_override_font_sizes/font_size = 10
 text = "TASKS"
 
-[node name="LevelLabel" type="Label" parent="Overlay/TopBar" unique_id=65585180]
+[node name="LevelLabel" type="Label" parent="Overlay" unique_id=65585180]
 layout_mode = 0
 offset_left = 507.0
 offset_top = 5.0
-offset_right = 723.0
+offset_right = 600.0
 offset_bottom = 33.0
 theme_override_colors/font_color = Color(1, 0.88, 0.47, 1)
 theme_override_font_sizes/font_size = 10
-text = "LEVEL 1 — LOW WATER"
+text = "LEVEL 1"
 vertical_alignment = 1
 
 [node name="MiniMapPanel" type="Panel" parent="Overlay" unique_id=850370634]

@@ -113,17 +113,22 @@ var wallet_label: Label
 var shop_balance_label: Label
 var shop_status_label: Label
 var shop_panel: PanelContainer
+var shop_buy_buttons: Array[Dictionary] = []
 
 # CARGO DISPLAY
 var cargo_icon_rect: TextureRect
 var cargo_label: Label
 
+const KAREN_CHALLENGES := preload("res://scripts/river_challenges/RiverChallenges.tscn")
+const KAREN_COINS := preload("res://scripts/floating_coins/CoinField.tscn")
+var river_challenges: Node2D
+var coin_field: Node2D
 var engine_upgrade_purchased: bool = false
 var level_locked_dialog: AcceptDialog
 
 
 func _ready() -> void:
-	current_level = clampi(GameSession.selected_level, 1, 3)
+	current_level = clampi(GameSession.selected_level, 1, GameSession.highest_unlocked_level)
 	_play_level_bgm(current_level)
 	_setup_level_gate_system()
 	_create_level_locked_popup()
@@ -133,7 +138,9 @@ func _ready() -> void:
 
 	mission_hud.next_level_requested.connect(_on_next_level_requested)
 	mission_hud.refuel_requested.connect(_on_refuel_requested)
-	mission_hud.get_node("Overlay/ActionButtons/RefuelButton").hide()
+	var refuel_button := mission_hud.get_node_or_null("Overlay/ActionButtons/RefuelButton")
+	if refuel_button != null:
+		refuel_button.hide()
 	mission_hud.level_completed.connect(_on_level_completed)
 
 	_bind_boat_and_hud()
@@ -165,6 +172,8 @@ func _ready() -> void:
 
 	_update_wallet_display(GameSession.coins)
 	_update_cargo_display()
+	_configure_karen_features()
+	mission_hud.rules_requested.connect(_show_karen_rules)
 
 
 func _on_boat_health_changed(current_health: float, maximum_health: float) -> void:
@@ -297,6 +306,46 @@ func _bind_boat_and_hud() -> void:
 	_update_cargo_display()
 
 
+const KAREN_RULES := preload("res://scripts/level_rules_popup.gd")
+var karen_rules_open := false
+
+func _show_karen_rules() -> void:
+	if karen_rules_open:
+		return
+	karen_rules_open = true
+	player_boat.set_physics_process(false)
+	player_boat.velocity = Vector2.ZERO
+	player_boat.set("current_speed", 0.0)
+	var popup := KAREN_RULES.new()
+	add_child(popup)
+	popup.dismissed.connect(_close_karen_rules)
+	popup.show_rules(current_level)
+
+func _close_karen_rules() -> void:
+	karen_rules_open = false
+	player_boat.set_physics_process(true)
+
+func _configure_karen_features() -> void:
+	if not is_instance_valid(river_challenges):
+		river_challenges = KAREN_CHALLENGES.instantiate() as Node2D
+		river_challenges.name = "RiverChallenges"
+		add_child(river_challenges)
+	var route: Array[Vector2] = [player_boat.global_position]
+	for mission in get_missions_for_level(current_level):
+		var target := _get_delivery_point_marker(mission)
+		if target != null:
+			route.append(target.global_position)
+	river_challenges.call("configure", current_level, player_boat, route)
+	if not is_instance_valid(coin_field):
+		coin_field = KAREN_COINS.instantiate() as Node2D
+		coin_field.name = "CoinField"
+		add_child(coin_field)
+		coin_field.connect("coins_collected", _on_karen_coins_collected)
+	coin_field.call("configure", player_boat, route)
+
+func _on_karen_coins_collected(value: int) -> void:
+	GameSession.add_coins(value, "Floating coin")
+
 func _world_position_to_normalized(world_position: Vector2, world_bounds: Rect2) -> Vector2:
 	return Vector2(
 		(world_position.x - world_bounds.position.x) / maxf(world_bounds.size.x, 1.0),
@@ -399,6 +448,7 @@ func _on_next_level_requested(level_number: int) -> void:
 	_set_active_level(current_level)
 	_place_boat_at_supply(current_level)
 	_bind_boat_and_hud()
+	_configure_karen_features()
 
 
 func _place_boat_at_supply(level_number: int) -> void:
@@ -741,6 +791,7 @@ func _create_wallet_shop_ui() -> void:
 			"REPAIR KIT",
 			"+30 HP\n75 coins",
 			"repair_kit.png",
+			75,
 			_buy_repair
 		)
 	)
@@ -750,6 +801,7 @@ func _create_wallet_shop_ui() -> void:
 			"ENGINE",
 			"+20% speed\n200 coins",
 			"engine_upgrade.png",
+			200,
 			_buy_engine_upgrade
 		)
 	)
@@ -759,6 +811,7 @@ func _create_wallet_shop_ui() -> void:
 			"FUEL CAN",
 			"+50 fuel\n50 coins",
 			"fuel_can.png",
+			50,
 			_buy_fuel
 		)
 	)
@@ -786,6 +839,7 @@ func _create_shop_item_card(
 	item_name: String,
 	description: String,
 	icon_file: String,
+	price: int,
 	action: Callable
 ) -> PanelContainer:
 	var card := PanelContainer.new()
@@ -825,6 +879,10 @@ func _create_shop_item_card(
 	)
 
 	buy_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var can_afford := GameSession.coins >= price
+	buy_button.disabled = not can_afford
+	buy_button.modulate = Color.WHITE if can_afford else Color(0.48, 0.50, 0.53, 1.0)
+	shop_buy_buttons.append({"button": buy_button, "price": price})
 	box.add_child(buy_button)
 
 	return card
@@ -836,6 +894,12 @@ func _update_wallet_display(new_balance: int) -> void:
 
 	if is_instance_valid(shop_balance_label):
 		shop_balance_label.text = "Balance: %d coins" % new_balance
+
+	for entry in shop_buy_buttons:
+		var button: TextureButton = entry["button"]
+		var can_afford := new_balance >= int(entry["price"])
+		button.disabled = not can_afford
+		button.modulate = Color.WHITE if can_afford else Color(0.48, 0.50, 0.53, 1.0)
 
 
 # SHOP OPEN AND CLOSE SOUND
