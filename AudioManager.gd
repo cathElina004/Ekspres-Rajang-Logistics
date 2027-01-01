@@ -14,6 +14,7 @@ func _ready() -> void:
 	sfx_player = create_player()
 	boat_player = create_player()
 	water_player = create_player()
+	setup_buses()
 
 
 func create_player() -> AudioStreamPlayer:
@@ -77,3 +78,12 @@ func play_boat_water() -> void:
 
 func stop_boat_water() -> void:
 	water_player.stop()
+
+func setup_buses() -> void:
+	for bus_name in ["Music", "SFX"]:
+		if AudioServer.get_bus_index(bus_name) == -1:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
+	for child in get_children():
+		if child is AudioStreamPlayer:
+			child.bus = "Music" if child == music_player else "SFX"
