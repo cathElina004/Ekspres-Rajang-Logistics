@@ -52,7 +52,7 @@ func stop_bgm() -> void:
 
 
 func set_boat_moving(moving: bool) -> void:
-	var file_name := "SFX_Boat_Engine.mp3" if moving else "SFX_Boat_Idle.mp3"
+	var file_name := "SFX_Boat_Engine.mp3" if moving else "SFX_Boat_Idle..mp3"
 	var path := AUDIO_DIR + file_name
 
 	if boat_player.stream == null or boat_player.stream.resource_path != path:

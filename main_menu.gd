@@ -32,7 +32,8 @@ func _on_start_game_pressed() -> void:
 	# Stop Main Menu music before entering the game
 	AudioManager.stop_bgm()
 
-	get_tree().change_scene_to_file("res://GameWorld.tscn")
+	GameSession.selected_level = 1
+	get_tree().change_scene_to_file("res://LevelSelectScreen.tscn")
 
 
 # ==========================================
