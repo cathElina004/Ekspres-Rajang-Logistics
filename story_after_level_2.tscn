@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://7lyd84lkmcv4"]
+
+[ext_resource type="Script" uid="uid://b83sjycq8lf4i" path="res://story_after_level_2.gd" id="1_of1w0"]
+[ext_resource type="Texture2D" uid="uid://dw6jsnd0fq4pw" path="res://assets/STORYLINE/background_story_after_L2.png" id="2_um8l8"]
+[ext_resource type="FontFile" uid="uid://1aevkj0yphak" path="res://assets/ui/sprout_pixel_font.ttf" id="3_qb1tn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1ise"]
+bg_color = Color(0.9647059, 0.8509804, 0.6509804, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.54509807, 0.2901961, 0.16862746, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="StoryAfterLevel2" type="Control" unique_id=1552525330]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_of1w0")
+
+[node name="Background" type="TextureRect" parent="." unique_id=951065206]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_um8l8")
+expand_mode = 1
+
+[node name="StoryButton" type="Button" parent="." unique_id=1507730945]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 301.0
+offset_right = 469.0
+offset_bottom = 331.0
+theme_override_colors/font_color = Color(0.2901961, 0.15686275, 0.09411765, 1)
+theme_override_fonts/font = ExtResource("3_qb1tn")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_s1ise")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s1ise")
+text = "CONTINUE TO LEVEL 3"
+
+[node name="StoryText" type="Label" parent="." unique_id=944873881]
+custom_minimum_size = Vector2(240, 100)
+layout_mode = 0
+offset_left = 241.0
+offset_top = 111.0
+offset_right = 543.0
+offset_bottom = 276.0
+theme_override_colors/font_color = Color(0.30588236, 0.16470589, 0.05490196, 1)
+theme_override_font_sizes/font_size = 14
+text = "Thank you, Captain, for helping our community. We truly appreciate your kindness. However, a powerful storm is approaching. The river is becoming dangerous. Please continue your journey and complete the final delivery in Level 3!"
+vertical_alignment = 1
+autowrap_mode = 2
