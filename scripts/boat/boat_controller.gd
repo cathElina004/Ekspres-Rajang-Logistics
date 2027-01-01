@@ -189,11 +189,17 @@ func _physics_process(delta: float) -> void:
 	var obstacle_type := "River bank / non-water tile"
 	var last_safe_position := global_position
 
+	var challenges := get_parent().get_node_or_null("RiverChallenges") if get_parent() != null else null
+	if challenges != null and challenges.has_method("current_at"):
+		velocity += Vector2(challenges.call("current_at", global_position))
 	var intended_velocity := velocity
 	if intended_velocity.length_squared() > 0.001:
 		var next_position := global_position + intended_velocity * delta
 
-		if _is_locked_gate_at(next_position):
+		if challenges != null and challenges.has_method("check_obstacle") and bool(challenges.call("check_obstacle", next_position)):
+			intended_velocity = Vector2.ZERO
+			current_speed = 0.0
+		elif _is_locked_gate_at(next_position):
 			blocked_by_locked_gate = true
 			intended_velocity = Vector2.ZERO
 			current_speed = 0.0
