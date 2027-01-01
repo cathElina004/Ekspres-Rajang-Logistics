@@ -1,4 +1,3 @@
-
 extends Control
 
 var how_to_play_button: Button
@@ -8,25 +7,26 @@ func _ready() -> void:
 	# Play Main Menu Background Music
 	AudioManager.play_bgm("Main_Menu.mp3")
 
-	# Add Sound Settings
-	add_sound_settings()
+	# Hide Story popup elements only
+	$StoryDimmer.hide()
+	$StoryPanel.hide()
 
-	# Hide Story elements
-	for node_name in ["StoryButton", "StoryDimmer", "StoryPanel"]:
-		var node = get_node_or_null(node_name)
-		if node:
-			node.hide()
+	# Make sure both buttons are visible
+	$StartGameButton.show()
+	$StoryButton.show()
 
-	# Create How To Play Button
-	_create_how_to_play_button()
-
-
-# ==========================================
-# START GAME BUTTON
-# ==========================================
 
 func _on_start_game_pressed() -> void:
 	AudioManager.play_sfx("UI_Button_Click.mp3")
+
+	# Stop Main Menu music
+	AudioManager.stop_bgm()
+
+	# Open Game World
+	get_tree().change_scene_to_file("res://GameWorld.tscn")
+
+
+func _on_story_pressed() -> void:
 	AudioManager.stop_bgm()
 
 	GameSession.selected_level = 1
@@ -110,22 +110,14 @@ func _find_start_button(node: Node) -> Button:
 
 func _on_how_to_play_pressed() -> void:
 	AudioManager.play_sfx("UI_Button_Click.mp3")
-	AudioManager.stop_bgm()
 
-	get_tree().change_scene_to_file(
-		"res://HowToPlay/scenes/HowToPlay.tscn"
-	)
+	# Open Story Screen
+	get_tree().change_scene_to_file("res://story_screen.tscn")
 
-
-# ==========================================
-# STORY BUTTON HANDLERS
-# ==========================================
-
-func _on_story_pressed() -> void:
-	pass
 
 
 func _on_story_back_pressed() -> void:
+	AudioManager.play_sfx("UI_Button_Click.mp3")
 	pass
 
 
@@ -215,11 +207,9 @@ func add_sound_settings() -> void:
 		open_button.modulate = Color(1.6, 1.5, 0.8)
 		open_button.scale = Vector2(1.2, 1.2)
 
-	var normal := func():
-		open_button.modulate = Color.WHITE
-		open_button.scale = Vector2.ONE
+	# Hide Story popup
+	$StoryDimmer.hide()
+	$StoryPanel.hide()
 
-	open_button.mouse_entered.connect(glow)
-	open_button.mouse_exited.connect(normal)
-	open_button.button_down.connect(glow)
-	open_button.button_up.connect(normal)
+	$StartGameButton.show()
+	$StoryButton.show()

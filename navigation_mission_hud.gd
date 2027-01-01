@@ -199,7 +199,7 @@ func complete_delivery(destination_id: String) -> bool:
 	if active_index >= missions.size():
 		completion_pending = true
 
-		GameSession.unlock_after_completion(current_level)
+    GameSession.unlock_after_completion(current_level)
 
 		if current_level < 3:
 			completion_label.text = "CONGRATULATIONS!\nENTERING LEVEL %d" % (current_level + 1)
@@ -214,18 +214,24 @@ func complete_delivery(destination_id: String) -> bool:
 			final_completion_actions.hide()
 
 		completion_panel.show()
-
 		all_deliveries_completed.emit()
 		level_completed.emit(current_level)
 
-		if current_level < 3:
-			get_tree().create_timer(1.8).timeout.connect(_request_next_level)
+		if current_level == 1:
+			get_tree().create_timer(1.8).timeout.connect(
+				func():
+					get_tree().change_scene_to_file("res://story_after_level_1.tscn")
+			)
+		elif current_level == 2:
+			get_tree().create_timer(1.8).timeout.connect(
+				func():
+					get_tree().change_scene_to_file("res://story_after_level_2.tscn")
+			)
 
 	else:
 		_emit_active_destination()
 
 	return true
-
 
 func reset_progress() -> void:
 	active_index = 0
@@ -444,10 +450,10 @@ func _setup_final_completion_buttons() -> void:
 
 	var main_menu_button := Button.new()
 	main_menu_button.name = "MainMenuButton"
-	main_menu_button.text = "MAIN MENU"
+	main_menu_button.text = "CONTINUE"
 	main_menu_button.custom_minimum_size = Vector2(145.0, 38.0)
 	main_menu_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	main_menu_button.pressed.connect(_on_main_menu_pressed)
+	main_menu_button.pressed.connect(_on_ending_story_pressed)
 	final_completion_actions.add_child(main_menu_button)
 
 	final_completion_actions.hide()
@@ -472,3 +478,6 @@ func _on_main_menu_pressed() -> void:
 			return
 
 	push_error("Main Menu scene not found. Checked: " + str(main_menu_paths))
+	
+func _on_ending_story_pressed() -> void:
+		get_tree().change_scene_to_file("res://EndingScreen.tscn")

@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://boixusqcmkkmn"]
+
+[ext_resource type="Script" uid="uid://cvu6f7gprdcpc" path="res://story_screen.gd" id="1_r1se3"]
+[ext_resource type="Texture2D" uid="uid://dstynvem5m6md" path="res://assets/STORYLINE/background_story_3.png" id="2_isl4x"]
+[ext_resource type="Texture2D" uid="uid://b77hfy08lsawj" path="res://assets/STORYLINE/title_banner_3.png" id="3_3jkyy"]
+[ext_resource type="Texture2D" uid="uid://cqwfvxx13cr18" path="res://assets/STORYLINE/dialogue_panel.png" id="3_isl4x"]
+[ext_resource type="FontFile" uid="uid://1aevkj0yphak" path="res://assets/ui/sprout_pixel_font.ttf" id="4_3jkyy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kc4jq"]
+bg_color = Color(0.28, 0.72, 0.34, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9098039, 0.72156864, 0.2901961, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="StoryScreen" type="Control" unique_id=791215587]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r1se3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1978653901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_isl4x")
+expand_mode = 1
+
+[node name="TitleBanner" type="TextureRect" parent="." unique_id=798240852]
+layout_mode = 0
+offset_left = 135.0
+offset_top = -7.0
+offset_right = 516.0
+offset_bottom = 106.0
+texture = ExtResource("3_3jkyy")
+expand_mode = 1
+
+[node name="DialoguePanel" type="TextureRect" parent="." unique_id=1925295311]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 208.0
+offset_right = 605.0
+offset_bottom = 397.0
+texture = ExtResource("3_isl4x")
+expand_mode = 1
+
+[node name="StoryButton" type="Button" parent="DialoguePanel" unique_id=390073436]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 108.0
+offset_right = 536.0
+offset_bottom = 134.0
+theme_override_colors/font_color = Color(0.05, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("4_3jkyy")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_kc4jq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kc4jq")
+text = "START JOURNEY"
+
+[node name="StoryText" type="Label" parent="DialoguePanel" unique_id=1145284599]
+custom_minimum_size = Vector2(480, 90)
+layout_mode = 0
+offset_left = 27.0
+offset_top = 58.0
+offset_right = 551.0
+offset_bottom = 159.0
+theme_override_font_sizes/font_size = 13
+text = "Along the way, you will face several challenges, such as low water levels, high water and storms. Plan your journey wisely and deliver the supplies safely to complete your mission!"
+autowrap_mode = 2
+
+[node name="PageNumber" type="Label" parent="DialoguePanel" unique_id=1793995334]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 122.0
+offset_right = 93.0
+offset_bottom = 145.0
+theme_override_colors/font_color = Color(1, 1, 0.08235294, 1)
+theme_override_font_sizes/font_size = 12
+text = "Page 3 / 3"
