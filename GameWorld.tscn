@@ -4027,9 +4027,10 @@ offset_bottom = 40.0
 script = ExtResource("33_b2e5m")
 
 [node name="Gate12Marker" type="Marker2D" parent="." unique_id=1286883599]
-position = Vector2(1876, -515)
+position = Vector2(1941, -711)
 
 [node name="Gate12" type="StaticBody2D" parent="Gate12Marker" unique_id=1121585248]
+position = Vector2(3, 30)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Gate12Marker/Gate12" unique_id=494882117]
 position = Vector2(-6.75, -36)
