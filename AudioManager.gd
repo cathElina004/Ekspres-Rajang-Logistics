@@ -110,9 +110,3 @@ func setup_buses() -> void:
 	for child in get_children():
 		if child is AudioStreamPlayer:
 			child.bus = "Music" if child == music_player else "SFX"
-			
-func stop_all_audio() -> void:
-	music_player.stop()
-	sfx_player.stop()
-	boat_player.stop()
-	water_player.stop()
