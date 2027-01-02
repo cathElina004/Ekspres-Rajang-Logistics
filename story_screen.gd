@@ -17,13 +17,13 @@ const TYPE_SPEED = 35.0
 var backgrounds = [
 	"res://assets/STORYLINE/opening_story_1.png",
 	"res://assets/STORYLINE/opening_page2.png",
-    "res://assets/STORYLINE/background_story_3.png"
+	"res://assets/STORYLINE/background_story_3.png"
 ]
 
 var titles = [
 	"res://assets/STORYLINE/opening_title.png",
 	"res://assets/STORYLINE/title_banner_2.png",
-    "res://assets/STORYLINE/title_banner_3.png"
+	"res://assets/STORYLINE/title_banner_3.png"
 ]
 
 var stories = [
@@ -31,11 +31,14 @@ var stories = [
 
 	"Your mission is to deliver food and medicine to communities along the Rajang River. But changing river conditions will make every journey a challenge.",
 
-    "Along the way, you will face several challenges, such as low water levels, high water and storms. Plan your journey wisely and deliver the supplies safely to complete your mission!"
+	"Along the way, you will face several challenges, such as low water levels, high water and storms. Plan your journey wisely and deliver the supplies safely to complete your mission!"
 ]
 
 
 func _ready():
+	AudioManager.stop_all_audio()
+	AudioManager.play_bgm("Opening_Story_BGM.mp3")
+
 	dialogue_panel.gui_input.connect(_on_dialogue_panel_input)
 	story_button.pressed.connect(_on_story_button_pressed)
 	update_story_page()
@@ -102,4 +105,5 @@ func _on_story_button_pressed():
 		current_page += 1
 		update_story_page()
 	else:
+		AudioManager.stop_all_audio()
 		get_tree().change_scene_to_file("res://GameWorld.tscn")
