@@ -7,30 +7,34 @@ func _ready() -> void:
 	# Play Main Menu Background Music
 	AudioManager.play_bgm("Main_Menu.mp3")
 
-	# Hide Story popup elements only
+	# Add Sound Settings
+	add_sound_settings()
+
+	# Hide Story popup elements
 	$StoryDimmer.hide()
 	$StoryPanel.hide()
 
-	# Make sure both buttons are visible
+	# Show existing buttons
 	$StartGameButton.show()
 	$StoryButton.show()
+
+	# Create How To Play Button
+	_create_how_to_play_button()
 
 
 func _on_start_game_pressed() -> void:
 	AudioManager.play_sfx("UI_Button_Click.mp3")
-
-	# Stop Main Menu music
-	AudioManager.stop_bgm()
-
-	# Open Game World
-	get_tree().change_scene_to_file("res://GameWorld.tscn")
-
-
-func _on_story_pressed() -> void:
 	AudioManager.stop_bgm()
 
 	GameSession.selected_level = 1
 	get_tree().change_scene_to_file("res://LevelSelectScreen.tscn")
+
+
+func _on_story_pressed() -> void:
+	AudioManager.play_sfx("UI_Button_Click.mp3")
+	AudioManager.stop_bgm()
+
+	get_tree().change_scene_to_file("res://story_screen.tscn")
 
 
 # ==========================================
@@ -77,8 +81,8 @@ func _create_how_to_play_button() -> void:
 
 	how_to_play_button.offset_left = -105
 	how_to_play_button.offset_right = 105
-	how_to_play_button.offset_top = 85
-	how_to_play_button.offset_bottom = 125
+	how_to_play_button.offset_top = 125
+	how_to_play_button.offset_bottom = 165
 
 	how_to_play_button.custom_minimum_size = Vector2(210, 40)
 
@@ -110,9 +114,11 @@ func _find_start_button(node: Node) -> Button:
 
 func _on_how_to_play_pressed() -> void:
 	AudioManager.play_sfx("UI_Button_Click.mp3")
+	AudioManager.stop_bgm()
 
-	# Open Story Screen
-	get_tree().change_scene_to_file("res://story_screen.tscn")
+	get_tree().change_scene_to_file(
+		"res://HowToPlay/scenes/HowToPlay.tscn"
+	)
 
 
 
@@ -206,6 +212,15 @@ func add_sound_settings() -> void:
 	var glow := func():
 		open_button.modulate = Color(1.6, 1.5, 0.8)
 		open_button.scale = Vector2(1.2, 1.2)
+
+	var normal := func():
+		open_button.modulate = Color.WHITE
+		open_button.scale = Vector2.ONE
+
+	open_button.mouse_entered.connect(glow)
+	open_button.mouse_exited.connect(normal)
+	open_button.button_down.connect(glow)
+	open_button.button_up.connect(normal)
 
 	# Hide Story popup
 	$StoryDimmer.hide()
