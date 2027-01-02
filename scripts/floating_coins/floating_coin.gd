@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 		var hull_closest := Geometry2D.get_closest_point_to_segment(global_position, hull_front, hull_back)
 		if global_position.distance_to(closest) <= pickup_radius or global_position.distance_to(hull_closest) <= pickup_radius:
 			taken = true
-			AudioManager.play_sfx("rewarded.mp3")
+			AudioManager.play_sfx("rewarded.mp3", -8.0)
 			collected.emit(coin_value)
 			queue_free()
 

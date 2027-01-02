@@ -26,7 +26,6 @@ func _on_start_game_pressed() -> void:
 	AudioManager.play_sfx("UI_Button_Click.mp3")
 	AudioManager.stop_bgm()
 
-	GameSession.selected_level = 1
 	get_tree().change_scene_to_file("res://LevelSelectScreen.tscn")
 
 

@@ -333,7 +333,7 @@ func update_boat_effects() -> void:
 	if water_splash == null:
 		return
 
-	if absf(current_speed) > 1.0:
+	if absf(current_speed) > 0.1:
 		water_splash.position.y = 26.0 if current_speed >= 0.0 else -26.0
 
 		if not water_splash.is_playing():

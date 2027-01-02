@@ -5,6 +5,7 @@ const AUDIO_DIR := "res://assets/audio/"
 
 var music_player: AudioStreamPlayer
 var sfx_player: AudioStreamPlayer
+var delivery_player: AudioStreamPlayer
 var boat_player: AudioStreamPlayer
 var water_player: AudioStreamPlayer
 
@@ -12,6 +13,7 @@ var water_player: AudioStreamPlayer
 func _ready() -> void:
 	music_player = create_player()
 	sfx_player = create_player()
+	delivery_player = create_player()
 	boat_player = create_player()
 	water_player = create_player()
 	setup_buses()
@@ -23,14 +25,29 @@ func create_player() -> AudioStreamPlayer:
 	return player
 
 
-func play_sfx(file_name: String) -> void:
+func play_sfx(file_name: String, volume_db: float = 0.0) -> void:
 	var path := AUDIO_DIR + file_name
 	if not ResourceLoader.exists(path):
 		push_warning("Audio not found: " + path)
 		return
 
+	sfx_player.volume_db = volume_db
 	sfx_player.stream = load(path)
 	sfx_player.play()
+
+
+func play_delivery_sfx() -> void:
+	var path := AUDIO_DIR + "UI_Button_Click.mp3"
+	if not ResourceLoader.exists(path):
+		push_warning("Audio not found: " + path)
+		return
+
+	# Give the delivery click priority so a nearby coin/reward sound cannot cover it.
+	if is_instance_valid(sfx_player):
+		sfx_player.stop()
+	delivery_player.volume_db = 12.0
+	delivery_player.stream = load(path)
+	delivery_player.play()
 
 
 func play_bgm(file_name: String) -> void:
@@ -49,6 +66,12 @@ func play_bgm(file_name: String) -> void:
 
 func stop_bgm() -> void:
 	music_player.stop()
+
+
+func stop_all_audio() -> void:
+	for player in [music_player, sfx_player, delivery_player, boat_player, water_player]:
+		if is_instance_valid(player):
+			player.stop()
 
 
 func set_boat_moving(moving: bool) -> void:

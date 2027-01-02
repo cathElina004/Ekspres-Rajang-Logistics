@@ -17,7 +17,7 @@ func _refresh_level_buttons() -> void:
 	for index in range(level_buttons.size()):
 		var level_number := index + 1
 		level_buttons[index].disabled = not GameSession.is_level_unlocked(level_number)
-		if level_number > GameSession.highest_unlocked_level:
+		if not GameSession.is_level_unlocked(level_number):
 			level_buttons[index].text = "LEVEL %s\nLOCKED" % ["ONE", "TWO", "THREE"][index]
 		else:
 			level_buttons[index].text = "LEVEL %s" % ["ONE", "TWO", "THREE"][index]

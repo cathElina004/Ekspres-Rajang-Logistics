@@ -30,6 +30,7 @@ const LEVEL_SETTINGS: Dictionary = {
 		"title": "HIGH WATER",
 		"supply_path": NodePath("Buildings/BLevel2/Supply house (Level 2)"),
 		"supply_map_position": Vector2(0.06, 0.10),
+		"spawn_offset": Vector2(-100.0, 20.0),
 	},
 	3: {
 		"map": "LevelThree",
@@ -385,7 +386,7 @@ func complete_delivery(destination_id: String) -> bool:
 		return false
 
 	GameSession.add_coins(100, "Delivery to " + destination_id)
-	AudioManager.play_sfx("rewarded.mp3")
+	AudioManager.play_delivery_sfx()
 	_update_cargo_display()
 
 	return true
@@ -463,7 +464,7 @@ func _place_boat_at_supply(level_number: int) -> void:
 	if supply_house != null:
 		var spawn_offset: Vector2 = setting.get("spawn_offset", Vector2(-159.0, 20.0))
 		var spawn_position := supply_house.global_position + spawn_offset
-		var verify_river_spawn := level_number == 3 and player_boat.has_method("is_navigable_position")
+		var verify_river_spawn := level_number >= 2 and player_boat.has_method("is_navigable_position")
 
 		if verify_river_spawn and not bool(player_boat.call("is_navigable_position", spawn_position)):
 			var found_water := false
@@ -484,7 +485,7 @@ func _place_boat_at_supply(level_number: int) -> void:
 		if not verify_river_spawn or bool(player_boat.call("is_navigable_position", spawn_position)):
 			player_boat.global_position = spawn_position
 		else:
-			push_warning("No nearby river tile found beside the Level 3 supply house; boat spawn was not moved.")
+			push_warning("No nearby river tile found beside the Level %d supply house; boat spawn was not moved." % level_number)
 
 		player_boat.rotation = float(setting.get("spawn_rotation", 0.0))
 		player_boat.velocity = Vector2.ZERO
@@ -598,6 +599,8 @@ func _apply_camera_limits(layer: TileMapLayer) -> void:
 		return
 
 	var bounds := _get_world_bounds(layer)
+	# Pan Level 2 slightly along the river so its opening view favors the route ahead.
+	camera.offset = Vector2(40.0, 0.0) if current_level == 2 else Vector2.ZERO
 
 	camera.limit_left = floori(bounds.position.x)
 	camera.limit_top = floori(bounds.position.y)
