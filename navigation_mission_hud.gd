@@ -199,7 +199,7 @@ func complete_delivery(destination_id: String) -> bool:
 	if active_index >= missions.size():
 		completion_pending = true
 
-    GameSession.unlock_after_completion(current_level)
+		GameSession.unlock_after_completion(current_level)
 
 		if current_level < 3:
 			completion_label.text = "CONGRATULATIONS!\nENTERING LEVEL %d" % (current_level + 1)
@@ -232,7 +232,6 @@ func complete_delivery(destination_id: String) -> bool:
 		_emit_active_destination()
 
 	return true
-
 func reset_progress() -> void:
 	active_index = 0
 	completion_pending = false
@@ -480,4 +479,4 @@ func _on_main_menu_pressed() -> void:
 	push_error("Main Menu scene not found. Checked: " + str(main_menu_paths))
 	
 func _on_ending_story_pressed() -> void:
-		get_tree().change_scene_to_file("res://EndingScreen.tscn")
+	get_tree().change_scene_to_file("res://EndingScreen.tscn")
