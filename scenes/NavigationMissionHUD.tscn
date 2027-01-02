@@ -52,8 +52,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TopBar" type="Panel" parent="Overlay" unique_id=341807231]
-layout_mode = 0
-offset_right = 417.0
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -320.0
+offset_right = 97.0
 offset_bottom = 38.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dark")
 
@@ -110,10 +115,14 @@ theme_override_font_sizes/font_size = 10
 text = "TASKS"
 
 [node name="LevelLabel" type="Label" parent="Overlay" unique_id=1763682381]
-layout_mode = 0
-offset_left = 429.0
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -211.0
 offset_top = 4.0
-offset_right = 626.0
+offset_right = -14.0
 offset_bottom = 38.0
 theme_override_colors/font_color = Color(0.9804042, 0.99823964, 0, 1)
 theme_override_colors/font_outline_color = Color(0.16, 0.1, 0.18, 1)
@@ -123,10 +132,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MiniMapPanel" type="Panel" parent="Overlay" unique_id=177627099]
-layout_mode = 0
-offset_left = 535.0
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -105.0
 offset_top = 44.0
-offset_right = 635.0
+offset_right = -5.0
 offset_bottom = 144.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dark")
 
@@ -150,10 +163,14 @@ text = "FULL"
 
 [node name="MissionPanel" type="Panel" parent="Overlay" unique_id=742511906]
 visible = false
-layout_mode = 0
-offset_left = 10.0
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -310.0
 offset_top = 82.0
-offset_right = 255.0
+offset_right = -65.0
 offset_bottom = 194.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_cream")
 
@@ -187,10 +204,14 @@ disabled = true
 text = "Longhouse 3 — Supplies"
 
 [node name="ObjectivePanel" type="Panel" parent="Overlay" unique_id=645423771]
-layout_mode = 0
-offset_left = 10.0
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -310.0
 offset_top = 45.0
-offset_right = 279.0
+offset_right = -41.0
 offset_bottom = 77.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_cream")
 
@@ -233,10 +254,14 @@ grow_vertical = 2
 color = Color(0.02, 0.02, 0.04, 0.72)
 
 [node name="MapFrame" type="Panel" parent="Overlay/RouteMapModal" unique_id=2107825345]
-layout_mode = 0
-offset_left = 45.0
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -275.0
 offset_top = 48.0
-offset_right = 595.0
+offset_right = 275.0
 offset_bottom = 315.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dark")
 

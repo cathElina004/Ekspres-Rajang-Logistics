@@ -693,14 +693,27 @@ func _create_wallet_shop_ui() -> void:
 		Vector2(155, 60)
 	)
 
-	wallet_background.position = Vector2(5, 294)
+	wallet_background.anchor_left = 0.5
+	wallet_background.anchor_top = 1.0
+	wallet_background.anchor_right = 0.5
+	wallet_background.anchor_bottom = 1.0
+	wallet_background.offset_left = -315.0
+	wallet_background.offset_top = -66.0
+	wallet_background.offset_right = -160.0
+	wallet_background.offset_bottom = -6.0
 	ui.add_child(wallet_background)
 
 	# WALLET LABEL
 	wallet_label = Label.new()
 	wallet_label.text = str(GameSession.coins)
-	wallet_label.position = Vector2(76, 319)
-	wallet_label.size = Vector2(68, 22)
+	wallet_label.anchor_left = 0.5
+	wallet_label.anchor_top = 1.0
+	wallet_label.anchor_right = 0.5
+	wallet_label.anchor_bottom = 1.0
+	wallet_label.offset_left = -244.0
+	wallet_label.offset_top = -41.0
+	wallet_label.offset_right = -176.0
+	wallet_label.offset_bottom = -19.0
 	wallet_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wallet_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	wallet_label.add_theme_color_override("font_color", Color.WHITE)
@@ -715,13 +728,26 @@ func _create_wallet_shop_ui() -> void:
 		_toggle_shop
 	)
 
-	shop_button.position = Vector2(160, 301)
+	shop_button.anchor_left = 0.5
+	shop_button.anchor_top = 1.0
+	shop_button.anchor_right = 0.5
+	shop_button.anchor_bottom = 1.0
+	shop_button.offset_left = -160.0
+	shop_button.offset_top = -59.0
+	shop_button.offset_right = -60.0
+	shop_button.offset_bottom = -16.0
 	ui.add_child(shop_button)
 
 	# CARGO DISPLAY
 	var cargo_panel := PanelContainer.new()
-	cargo_panel.position = Vector2(270, 296)
-	cargo_panel.size = Vector2(165, 55)
+	cargo_panel.anchor_left = 0.5
+	cargo_panel.anchor_top = 1.0
+	cargo_panel.anchor_right = 0.5
+	cargo_panel.anchor_bottom = 1.0
+	cargo_panel.offset_left = -50.0
+	cargo_panel.offset_top = -64.0
+	cargo_panel.offset_right = 115.0
+	cargo_panel.offset_bottom = -9.0
 	cargo_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cargo_panel.add_theme_stylebox_override(
 		"panel",
@@ -747,8 +773,12 @@ func _create_wallet_shop_ui() -> void:
 	# SHOP WINDOW
 	shop_panel = PanelContainer.new()
 	shop_panel.name = "ShopPanel"
-	shop_panel.position = Vector2(105, 48)
-	shop_panel.size = Vector2(430, 265)
+	shop_panel.anchor_left = 0.5
+	shop_panel.anchor_right = 0.5
+	shop_panel.offset_left = -215.0
+	shop_panel.offset_top = 48.0
+	shop_panel.offset_right = 215.0
+	shop_panel.offset_bottom = 313.0
 	shop_panel.visible = false
 	shop_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	shop_panel.add_theme_stylebox_override(
